@@ -1,0 +1,1210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz,enumitem}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\setlist[enumerate]{label=(\arabic*),topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.15}
+\title{The magnificent disorder inside solid helium-3}
+\author{Banica 2.2 and Claude 5.6}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In solid helium-3 the atoms trade places from time to time, in small cycles of 2, 3, 4 or more atoms, and this decides the magnetism of the crystal. We write the partition function as an average over random permutations, where each cycle of the resulting permutation counts as $-2$. By counting cycles on the true crystal, up to order 5, we compute the entropy at high temperature, and we compare it with the one hidden in the official temperature scale, which is based on the melting pressure of helium-3. We prove then that there is no order at high temperature, for exchanges of arbitrary length. At low temperature, we have a problem of coloring the crystal. We solve it exactly, over all the colorings and for arbitrary frequencies of the exchanges of 2, 3, 4 atoms, by cutting the crystal into octahedra. We find that 4 orders suffice, with the one of helium-3 being the observed one, up-up-down-down. This order is still the best one when each spin can point in its own arbitrary direction, and here the proof uses sums of squares. We give as well bounds for the true quantum energy, we discuss the magnetic field, where the spins tilt, and we solve a model where all the atoms can trade places.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section{Introduction}
+
+Helium-3 stays liquid down to absolute zero, unless we press at about 34 bars. In the crystal the atoms are so light that they shake a lot, and from time to time a few neighbors trade places, by tunneling. Pomeranchuk observed in 1950 that below $0.3$ K the solid is more disordered than the liquid, because of the spins of the nuclei \cite{pom}, \cite{ric}. These spins are practically free down to 10 mK, and they order at about 1 mK, all of a sudden \cite{hal}, \cite{osy}, with planes of spins of type up-up-down-down \cite{ocf}.
+
+What decides this are the exchanges of the atoms. As explained by Thouless \cite{tho}, an exchange of 2 or 4 atoms favors opposite spins, and an exchange of 3 atoms favors parallel spins. In the crystal, which is body-centered cubic, these exchanges have comparable frequencies \cite{cja}, \cite{rhd}, so they fight, and this is why the order appears so late. Here are the simplest ones, in a plane containing 2 parallel edges, and the centers of the cubes:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\foreach \s in {0,4,8} {\foreach \x in {0,1.414,2.828} \foreach \y in {0,1,2} \fill[brown!60] (\s+\x,\y) circle (.09);
+\foreach \x in {.707,2.121} \foreach \y in {.5,1.5} \fill[brown!60] (\s+\x,\y) circle (.09);}
+\foreach \p in {(1.414,1),(2.121,1.5),(5.414,1),(5.414,2),(6.121,1.5),(9.414,1),(9.414,2),(10.121,1.5),(8.707,1.5)} \fill[magenta] \p circle (.1);
+\draw[blue,thick,->] (1.5,1.19) to[bend left=20] (1.93,1.5);\draw[blue,thick,->] (2.03,1.31) to[bend left=20] (1.6,1);
+\draw[blue,thick,->] (5.53,1.92)--(6,1.6);\draw[blue,thick,->] (6,1.4)--(5.53,1.08);\draw[blue,thick,->] (5.414,1.15)--(5.414,1.85);
+\draw[blue,thick,->] (9.53,1.92)--(10,1.6);\draw[blue,thick,->] (10,1.4)--(9.53,1.08);\draw[blue,thick,->] (9.3,1.08)--(8.83,1.4);\draw[blue,thick,->] (8.83,1.6)--(9.3,1.92);
+\end{tikzpicture}
+
+{\small Exchanges of 2, 3 and 4 atoms (magenta), in a plane of the crystal.}
+\end{center}
+
+To each such cycle $P$, regarded as a permutation of the $N$ atoms, we associate its frequency $J_P>0$, with $J_{P^{-1}}=J_P$. The Hamiltonian of the spins is then as follows, with $\varepsilon(P)=\pm1$ being the signature, and with $P$ permuting the spins \cite{rhd}, \cite{tho}:
+$$H=-\sum_P\varepsilon(P)J_PP$$
+
+We will work with this model, with cycles of arbitrary length. The main formula is elementary, and is as follows:
+
+\begin{main}
+At temperature $T=1/\beta$, the partition function of the $N$ spins is
+$$Z=(-1)^Ne^{\beta\sum_PJ_P}\,E\left[(-2)^{c(\sigma)}\right]$$
+with $\sigma$ being the random permutation obtained by performing each exchange $P$ at the times of a Poisson process of intensity $J_P$, during a time $\beta$, and with $c(\sigma)$ being its number of cycles.
+\end{main}
+
+For bosons with spin $1/2$ the same holds, with $2$ instead of $-2$ and without $(-1)^N$, and for bosons without spin each cycle counts as 1, as in the theory of liquid helium-4 of Feynman \cite{fey}. For pairs of atoms the formula goes back to Handscomb \cite{han} and T\'oth \cite{tot}, and the cycles of such permutations are much studied, see \cite{bjo}, \cite{esl}, \cite{guw}. Thus solid helium-3 is about shuffling the atoms, with the shuffles being given by physics, and with the weight of the result being $-2$ to the number of its cycles. The difficulty comes from the sign, because the terms cancel a lot.
+
+In what follows we first use this formula for computing the entropy at high temperature, on the true crystal, up to order 5. We compare then with experiments, and here we are helped by a remarkable fact. The official temperature scale below 1 K, called PLTS-2000, is by definition a formula for the melting pressure of helium-3 \cite{bip}, \cite{rus}. By the Clausius-Clapeyron formula this knows the entropy of the solid, so we can look there for the cycles, and we will find them. We will see also that the exchanges of 6 atoms are not visible in the same way in the various measurements, and that the magnetic field which aligns all the spins is the best place where to look for them.
+
+Regarding the order, we first prove that there is none at high temperature, by an estimate which allows cycles of any length. At low temperature, assume that each spin is up or down. The energy is then a matter of coloring the atoms with 2 colors, with an exchange $P$ contributing with $-\varepsilon(P)J_P$ when all its atoms have the same color, and with $0$ otherwise. We have here the following result, with $J_1,J_2$ being the frequencies of the pairs of atoms, first and second neighbors, $J_3$ being that of the triples, and $K$ that of the planar quadruples:
+
+\begin{main}
+For arbitrary numbers $J_1,J_2,J_3,K$, the minimal energy per atom, over all the $2$-colorings of the crystal, is the smallest of the $4$ numbers
+$$4J_1+3J_2-24J_3+12K\quad,\quad3J_2\quad,\quad2J_1+2J_2-8J_3\quad,\quad2J_1$$
+which are the energies of the parallel, up-down, up-up-down-down, and diagonal up-up-down-down orders.
+\end{main}
+
+The proof is elementary, by cutting the crystal into octahedra. As for helium-3 itself, there are folded quadruples too, and by using the known frequencies \cite{cja}, \cite{fuk} we have the following result, which agrees with the observed order \cite{ocf}, and with the mean field computations in \cite{nak}, \cite{rhd}:
+
+\begin{main}
+For the frequencies of helium-3, the order up-up-down-down has the smallest energy:
+\begin{enumerate}
+\item Among all the colorings, with any number of colors.
+\item Among all the states where each spin points in its own direction.
+\end{enumerate}
+\end{main}
+
+Here (2) is an inequality in many real variables, that we prove by using sums of squares, with exact fractions. The true quantum energy is smaller, and we will prove that it is between $-1.044$ and $-0.519$ mK per atom. As a consequence of (1), we have the above order at low temperature when the terms which flip the spins are small. For the true crystal, where these terms are not small, this remains an open problem.
+
+We also discuss a model where any $l$ atoms can trade places, which is related to the Potts model with many-body interactions \cite{jkr}, and to the general models in \cite{brr}. Here is what happens there, for bosons:
+
+\begin{main}
+Consider $N$ bosons with spin $1/2$, where any $l$ of them can trade places by a cycle, with total frequency $g$ per atom. In the $N\to\infty$ limit there is a magnetization, below a certain temperature, and this transition is continuous for $l=2,3$, continuous with critical exponent $1/4$ for $l=4$, and discontinuous for $l\geq5$.
+\end{main}
+
+The paper is organized as follows. In section 2 we prove the formula of $Z$, and its consequences. In sections 3-5 we count cycles at high temperature, we compare with the official temperature scale, and we discuss the long exchanges. In section 6 we prove the absence of order at high temperature. In sections 7-9 we discuss the colorings of the crystal, first for helium-3, then for arbitrary frequencies, and then at positive temperature. In section 10 the spins point in arbitrary directions, and in section 11 we add a magnetic field. Finally, in section 12 we discuss the model where all the atoms can trade places.
+
+\medskip
+
+{\em Acknowledgments.} We would like to thank GPT for a very useful report on this paper, and in particular for the proofs of the decay of the correlations, and of the exact saturation field, and for the upper bound for the quantum energy.
+
+\section{Random permutations of atoms}
+
+Consider $N$ atoms at fixed places, forming a torus, and a set of cyclic permutations of them, with frequencies $J_P=J_{P^{-1}}>0$. We denote by $c(\sigma)$ the number of cycles of a permutation $\sigma\in S_N$, with the fixed points included, and we set $|\sigma|=N-c(\sigma)$, which is the minimal number of transpositions needed for writing $\sigma$. Thus $\varepsilon(\sigma)=(-1)^{|\sigma|}$, and a cycle of length $l$ has $|\sigma|=l-1$. The permutations act on the space of the spins $(\mathbb C^2)^{\otimes N}$, and we have
+$$Tr(\sigma)=2^{c(\sigma)}$$
+because a vector of the standard basis is fixed by $\sigma$ precisely when it is constant on each cycle.
+
+\begin{definition}
+We consider the following Hamiltonians, on the space $(\mathbb C^2)^{\otimes N}$,
+$$H=-\sum_P\varepsilon(P)J_PP\quad,\quad H_+=-\sum_PJ_PP$$
+the first one being the one of helium-3, and the second one being its analogue for bosons.
+\end{definition}
+
+The sign comes from the Pauli principle. When the atoms are permuted according to $P$, together with their spins, the wave function gets multiplied by $\varepsilon(P)$. Thus, an exchange of the positions can be regarded as an exchange of the spins, with sign $\varepsilon(P)$ \cite{tho}. Let now $\sigma_\beta$ be the random permutation from the introduction, namely the product of the cycles $P$ which appear during the time $\beta=1/T$, in their order of appearance.
+
+\begin{theorem}
+With $\Lambda=\sum_PJ_P$, the partition functions of the above Hamiltonians are:
+$$Z=(-1)^Ne^{\beta\Lambda}E\left[(-2)^{c(\sigma_\beta)}\right]\quad,\quad Z_+=e^{\beta\Lambda}E\left[2^{c(\sigma_\beta)}\right]$$
+In particular $Z\leq Z_+$, so at any temperature, the free energy of helium-3 is bigger than that of the same crystal, made of bosons.
+\end{theorem}
+
+\begin{proof}
+By expanding the exponential, and by grouping the terms according to the number $n$ of factors, we have the following formula, with the times of the Poisson process being uniform, given their number:
+$$e^{\beta\sum_PJ_PP}=\sum_{n\geq0}\frac{\beta^n}{n!}\sum_{P_1\ldots P_n}J_{P_1}\ldots J_{P_n}P_1\ldots P_n=e^{\beta\Lambda}E[\sigma_\beta]$$
+
+By taking the trace we obtain the formula of $Z_+$. As for $H$, since the signature is multiplicative we obtain $e^{-\beta H}=e^{\beta\Lambda}E[\varepsilon(\sigma_\beta)\sigma_\beta]$. But $\varepsilon(\sigma)2^{c(\sigma)}=(-1)^{N-c(\sigma)}2^{c(\sigma)}=(-1)^N(-2)^{c(\sigma)}$, and this gives the result. Finally, the inequality is clear from the formulas.
+\end{proof}
+
+Observe that $(-1)^NE[(-2)^{c(\sigma_\beta)}]$ is positive, being a trace of a positive matrix. In other words, the function $(-2)^{-|\sigma|}$ on the permutations is of positive type, and is in fact one of the characters found by Thoma \cite{tma}. This is special to the integers, and there is no such interpretation for instance for the weight $-3/2$. Here is a summary, for the various types of particles:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+particles&weight of a cycle&example\\
+\hline
+bosons, no spin&$1$&helium-4\\
+\hline
+fermions, no spin&$-1$&polarized helium-3\\
+\hline
+fermions, spin $1/2$&$-2$&helium-3\\
+\hline
+fermions, spin $5/2$&$-6$&ytterbium-173\\
+\hline
+\end{tabular}
+\end{center}
+
+Let us add now a magnetic field. In suitable units this adds $-hT\sum_i\sigma^z_i$ to $H$, with $\sigma^z_i$ being the Pauli matrices, and the susceptibility is $\chi=X/T$ up to a constant, where:
+$$X=\frac{1}{N}\cdot\frac{d^2\ln Z}{dh^2}\Big|_{h=0}$$
+
+For free spins we have $X=1$. In general, we have the following result:
+
+\begin{theorem}
+With $l_1,l_2,\ldots$ being the lengths of the cycles of $\sigma_\beta$, we have
+$$X=\frac{E\left[(-2)^{c(\sigma_\beta)}\sum_il_i^2\right]}{N\,E\left[(-2)^{c(\sigma_\beta)}\right]}$$
+and at high temperature $X=1+\theta/T+O(1/T^2)$, with $\theta$ being given by the formula
+$$\theta=\frac{1}{N}\sum_P\varepsilon(P)J_P\,\frac{l_P(l_P-1)}{2^{l_P-1}}$$
+with $l_P$ being the length of $P$. For bosons the same holds, with $2$ and without signs.
+\end{theorem}
+
+\begin{proof}
+The field commutes with the permutations. The trace of $\sigma\exp(h\sum_i\sigma^z_i)$ is the product over the cycles of the numbers $2\cosh(l_ih)$, because on each cycle the spins must be equal. Now since $\cosh(lh)=1+l^2h^2/2+\ldots$, this gives the first formula. At first order in $\beta$ we have one cycle $P$, for which $\sum_il_i^2=N-l+l^2$, and its weight, divided by that of the identity, is $(-2)^{-(l-1)}$, so its contribution to $X$ is $\beta J_P(-2)^{-(l-1)}(l^2-l)/N$, as claimed.
+\end{proof}
+
+Thus the length $l=2,3,4,5,6,\ldots$ of a cycle counts with a factor $1,\frac{3}{2},\frac{3}{2},\frac{5}{4},\frac{15}{16},\ldots$, which decreases for long cycles. But the number of cycles increases, and this is why the long exchanges are important for the susceptibility \cite{chc}. In order to get an idea, let us use the frequencies from \cite{fuk}, which are those computed in \cite{cja}, increased by $4\%$. We keep the 5 main ones, which are as follows, with the numbers of cycles being per atom, with both directions counted, and with the edge of the cube being 1:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+exchange&atoms&cycles per atom&frequency (mK)\\
+\hline
+$J_1$&2, at distance $\sqrt3/2$&4&0.48\\
+\hline
+$J_2$&2, at distance 1&3&0.067\\
+\hline
+$J_3$&3, at distances $\frac{\sqrt3}{2},\frac{\sqrt3}{2},1$&24&0.20\\
+\hline
+$K$&4, planar&12&0.28\\
+\hline
+$F$&4, folded&12&0.028\\
+\hline
+\end{tabular}
+\end{center}
+
+With these numbers the pairs, triples and quadruples contribute to $\theta$ with $-2.1$, $7.2$ and $-5.5$, and the sum is $\theta=-0.5$ mK. For bosons we would have $\theta=14.9$ mK. Thus $\theta$ is a small difference of big numbers, and is sensitive to the exchanges that we have neglected. We will be back to this in section 5.
+
+As a last general result, let us see what the magnetic order means, in terms of cycles. We denote by $x\sim y$ the fact that 2 atoms $x,y$ belong to the same cycle of $\sigma_\beta$. We have then:
+
+\begin{theorem}
+The correlation of the spins of $2$ atoms $x\neq y$ is their signed probability of being in the same cycle,
+$$<\sigma^z_x\sigma^z_y>=\frac{E\left[(-2)^{c(\sigma_\beta)}\delta_{x\sim y}\right]}{E\left[(-2)^{c(\sigma_\beta)}\right]}$$
+and this number belongs to $[-1,\frac{1}{3}]$. For bosons the same holds, with $2$ instead of $-2$, and we have here a true probability, which is therefore at most $\frac{1}{3}$.
+\end{theorem}
+
+\begin{proof}
+The trace of $\sigma\,\sigma^z_x\sigma^z_y$ is computed as before, by summing over the spins which are constant on the cycles of $\sigma$. If $x\sim y$ the 2 signs cancel, and we obtain $2^{c(\sigma)}$. Otherwise the sum over the spin of the cycle of $x$ vanishes, and we obtain $0$. This gives the formula. Now since $H$ commutes with the rotations, the correlation is $\frac{1}{3}$ of the average of the scalar product of the 2 spins, which is $2(xy)-1$, with $(xy)$ being the transposition. The eigenvalues of this operator are $1$ and $-3$, and this gives the last assertion.
+\end{proof}
+
+Thus we have magnetic order when the signed probability for 2 atoms to be in the same cycle does not go to 0 with the distance, exactly as for the superfluidity of helium-4, where the cycles become infinite \cite{fey}. For seeing what happens around 1 mK, consider the following correlations, with $q$ being a wave vector:
+$$C(q)=\sum_y<\sigma^z_x\sigma^z_y>\cos(q\cdot(x-y))$$
+
+The program {\tt small.py} computes these by diagonalizing $H$, for the periodic crystal made of 8 cubes, having 16 atoms. This crystal was already studied in this way in \cite{cbh}, with exchanges of 2, 3, 4 atoms, and in \cite{she}, with up to 6 atoms. Here are the results, for 3 types of order, namely all the spins parallel, then up-down, with each atom being opposite to its 8 neighbors, and then up-up-down-down:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$T$ (mK)&parallel&up-down&up-up-down-down\\
+\hline
+3&0.83&1.39&1.21\\
+\hline
+2&0.72&1.49&1.34\\
+\hline
+1.5&0.57&1.49&1.46\\
+\hline
+1&0.31&1.41&1.60\\
+\hline
+0.7&0.13&1.35&1.67\\
+\hline
+\end{tabular}
+\end{center}
+
+We can see that up-up-down-down wins below about 1.4 mK. As for the bosons, for them the correlation $C(0)$, corresponding to parallel spins, is already close to its maximal value, which is $6$, at 3 mK. Also, at 1 mK we have $Z/Z_+\simeq e^{-9.7N}$, and this number measures the disorder, in the sense that this is what remains after the cancellations between the various permutations. Of course 16 atoms are not many, and we have the following question:
+
+\begin{question}
+What do the cycles of $\sigma_\beta$ look like, for the infinite crystal of helium-3, at $1$ mK?
+\end{question}
+
+At high temperature the cycles are small, and we can count them. We do this in the next section.
+
+\section{Counting cycles in the crystal}
+
+We denote by $w(\sigma)=2^{-|\sigma|}$ the normalized trace of $\sigma$. The free energy has an expansion as follows, with $\kappa_n$ being the cumulants of $H$, divided by $N$, in the $N\to\infty$ limit:
+$$\frac{\ln Z}{N}=\ln2+\sum_{n\geq1}\frac{(-\beta)^n\kappa_n}{n!}$$
+
+By taking derivatives, the entropy per atom is given by the following formula:
+$$S=\ln2-\frac{\kappa_2}{2T^2}+\frac{\kappa_3}{3T^3}-\frac{\kappa_4}{8T^4}+\frac{\kappa_5}{30T^5}-\ldots$$
+
+Each $\kappa_n$ is a sum over $n$ exchanges, which must be connected. We have in fact more:
+
+\begin{proposition}
+In the computation of $\kappa_n$, with $n\geq2$, we can ignore the sequences $P_1,\ldots,P_n$ where one of the exchanges appears once, and has at most one atom in common with the union of the other ones.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be this exchange, of length $l$, and consider a product containing $P$ once. By cyclicity of the trace this product can be taken of the form $PQ$. If $P$ has no atom in common with $Q$, the trace factorizes. If it has one, the partial trace of $P$ over the other $l-1$ atoms commutes with the rotations of the spin which is left, so it is a scalar, namely $w(P)=2^{-(l-1)}$. Thus we have in both cases $w(PQ)=w(P)w(Q)$, as if $P$ was a number, and so the joint cumulant vanishes.
+\end{proof}
+
+At $n=2$ this means that only the pairs of exchanges having at least 2 common atoms matter, and we obtain the following formula, valid for exchanges of any type:
+
+\begin{theorem}
+The first cumulant which counts for the entropy is
+$$\kappa_2=\frac{1}{N}\sum_{P,Q}J_PJ_Q\left[(-2)^{-|PQ|}-(-2)^{-|P|-|Q|}\right]$$
+with the sum being over the pairs of exchanges having at least $2$ atoms in common.
+\end{theorem}
+
+\begin{proof}
+By definition $\kappa_2$ is the sum over $P,Q$ of the numbers $\varepsilon(P)\varepsilon(Q)J_PJ_Q[w(PQ)-w(P)w(Q)]$, and the terms with less than 2 atoms in common vanish, by the above result. Since $\varepsilon(P)\varepsilon(Q)=\varepsilon(PQ)$, and $\varepsilon(\sigma)w(\sigma)=(-2)^{-|\sigma|}$, this gives the formula in the statement.
+\end{proof}
+
+For instance the terms with $Q=P^{\pm1}$ contribute with $\frac{3}{4}J^2$ for a pair of atoms, and with $\frac{9}{4}J^2$ for a triple, with both directions counted. Observe also the difference with $\theta$, which is linear in the frequencies. Here the frequencies appear squared, so the rare exchanges matter less.
+
+In order to go further we use a computer, and it is convenient to get rid of the triples. The antisymmetrization over 3 spins $1/2$ vanishes, so we have, on such spins:
+$$(123)+(132)=(12)+(23)+(13)-1$$
+
+Each pair at distance $\sqrt3/2$ belongs to 6 triples, and each pair at distance 1 belongs to 4 triples. Thus, up to an additive constant, which is $12J_3$ per atom, we are left with pairs and quadruples, with $J_1,J_2$ replaced by:
+$$a=J_1-6J_3\quad,\quad b=J_2-4J_3$$
+
+With this convention, we have the following result:
+
+\begin{theorem}
+For the crystal of helium-3, with the above $5$ types of exchanges, we have
+$$\kappa_2=3a^2+\tfrac{9}{4}b^2+18a(K+F)+\tfrac{9}{2}bK+9bF+\tfrac{153}{4}K^2+63KF+\tfrac{351}{8}F^2$$
+and $\kappa_3$ is given by the following formula:
+\begin{align*}
+\kappa_3=&-3a^3+27a^2b-\tfrac{9}{4}b^3+54a^2K+\tfrac{135}{2}a^2F+162ab(K+F)+\tfrac{27}{4}b^2K-\tfrac{81}{4}b^2F\\
+&+\tfrac{675}{2}aK^2+891aKF+\tfrac{837}{2}aF^2+270bK^2+594bKF+\tfrac{837}{4}bF^2\\
+&+477K^3+\tfrac{8019}{4}K^2F+\tfrac{17145}{8}KF^2+\tfrac{2277}{4}F^3
+\end{align*}
+With the frequencies in the table, this gives $\kappa_2=1.191$ and $\kappa_3=-0.404$, and then $\kappa_4=-9.26$ and $\kappa_5=64.2$, in powers of the millikelvin.
+\end{theorem}
+
+\begin{proof}
+This is a computation done by the program {\tt count.c}, which finds all the connected sets of exchanges, up to translations, and computes the traces by counting cycles. At order 5 there are about 4 billion sets to be examined, but much fewer patterns. We made 2 checks. With $a$ alone we recover the known series for the Heisenberg model \cite{bge}, whose susceptibility is
+$$X=1+4x+12x^2+\frac{104}{3}x^3+\frac{575}{6}x^4+\frac{2627}{10}x^5+\ldots$$
+with $x=-a/T$. Also, the program {\tt exact.py} computes numerically the traces with matrices, for pieces of the crystal having 15 atoms at order 4, and 10 atoms at order 5, and the results are the same.
+\end{proof}
+
+The program computes in fact $\kappa_4$ and $\kappa_5$ as polynomials too, along with the similar expansions in a magnetic field, and the results are in the file {\tt series.txt}. For the crystal of helium-3 the series up to order 4 were computed in \cite{rsb}, with pairs, triples and quadruples, in an arbitrary field, and those for a triangular lattice, up to order 6, in \cite{rog}. As far as we know the order 5 is new for our crystal, and in what regards the field, we have computed it only up to $h^2$.
+
+\section{The official temperature scale}
+
+At the melting pressure $p(T)$, the Clausius-Clapeyron formula relates the entropies of the solid and of the liquid, per mole, to the volumes. With $\Delta V=V_{liq}-V_{sol}$, this formula reads:
+$$S_{sol}=S_{liq}-\Delta V\,\frac{dp}{dT}$$
+
+Between 0.9 mK and 1 K, the official scale PLTS-2000 defines the temperature by $p=\sum_{i=-3}^9a_iT^i$, with 13 given numbers $a_i$ \cite{bip}. The volumes were measured in \cite{gri}, and we will use $\Delta V=1.314$ cm$^3$ per mole, as in \cite{fuk}, and $V_{liq}=25.54$ cm$^3$ per mole. As for the entropy of the liquid, we can use the formula in \cite{gre}, extrapolated to the melting pressure, and to temperatures below 7 mK. This entropy is small, being $4\%$ of $\ln2$ per atom at 6 mK. In this way we obtain the entropy of the solid, which is hidden in the official scale. We compare it now with the series, first with the frequencies in section 2, and then with all of them multiplied by a number $s$, which is our only parameter:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$T$ (mK)&official scale&$s=1$, order 5&$s=1.08$, order 4&$s=1.08$, order 5\\
+\hline
+3&0.9078&0.9307&0.9076&0.9263\\
+\hline
+4&0.9423&0.9528&0.9424&0.9468\\
+\hline
+5&0.9614&0.9677&0.9616&0.9630\\
+\hline
+6&0.9728&0.9769&0.9728&0.9734\\
+\hline
+8&0.9850&0.9867&0.9844&0.9846\\
+\hline
+10&0.9911&0.9914&0.9900&0.9900\\
+\hline
+12&0.9945&0.9940&0.9930&0.9930\\
+\hline
+\end{tabular}
+
+\medskip
+
+{\small The entropy of solid helium-3, divided by $\ln2$.}
+\end{center}
+
+The program is {\tt entropy.py}. We can see that between 5 and 12 mK the agreement with $s=1.08$ is up to $0.2\%$ of $\ln2$. Below 5 mK the orders 4 and 5 no longer agree with each other, so we cannot conclude there, although order 4 alone happens to follow the scale quite closely. Here is the picture:
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.05,yscale=42]
+\draw[->] (2,.89)--(12.6,.89) node[right] {$T$ (mK)};
+\draw[->] (2,.89)--(2,1.008) node[right] {$S/\ln2$};
+\foreach \x in {4,6,8,10,12} \draw (\x,.8913)--(\x,.8887) node[below] {\x};
+\foreach \y in {.9,.95,1} \draw (2.06,\y)--(1.94,\y) node[left] {\y};
+\draw[brown,dashed] (2,1)--(12.3,1);
+\draw[blue,thick] plot[smooth] coordinates {(2.80,0.8980) (3.00,0.9076) (3.20,0.9163) (3.40,0.9241) (3.60,0.9309) (3.80,0.9370) (4.00,0.9424) (4.40,0.9514) (4.80,0.9586) (5.50,0.9679) (6.00,0.9728) (7.00,0.9798) (8.00,0.9844) (9.00,0.9876) (10.00,0.9900) (11.00,0.9917) (12.00,0.9930)};
+\draw[magenta,very thick] plot[smooth] coordinates {(2.80,0.9243) (3.00,0.9263) (3.20,0.9298) (3.40,0.9341) (3.60,0.9385) (3.80,0.9428) (4.00,0.9468) (4.40,0.9542) (4.80,0.9603) (5.50,0.9688) (6.00,0.9734) (7.00,0.9800) (8.00,0.9846) (9.00,0.9877) (10.00,0.9900) (11.00,0.9917) (12.00,0.9930)};
+\foreach \p in {(3.00,0.9078),(3.50,0.9278),(4.00,0.9423),(4.50,0.9531),(5.00,0.9614),(6.00,0.9728),(7.00,0.9801),(8.00,0.9850),(9.00,0.9885),(10.00,0.9911),(11.00,0.9930),(12.00,0.9945)} \draw[brown,thick,fill=white] \p circle [x radius=.075,y radius=.0019];
+\node[blue] at (3.95,.914) {order 4};\node[magenta] at (3.2,.952) {order 5};
+\end{tikzpicture}
+
+{\small The entropy of solid helium-3: official scale (brown), and cycles, with $s=1.08$.}
+\end{center}
+
+Some comments on this. First, a thermodynamic inspection of the official scale was done in \cite{rbd}, by using the Clausius-Clapeyron formula, and the agreement with the measured properties of the solid and liquid was found to be very good. What we add here is that the entropy of the solid can be computed by counting cycles. Second, the scale is a compromise between measurements which differ by up to $6\%$ of $T$ at 0.9 mK \cite{rus}, and thermodynamic arguments were discussed when making it, so this is not an independent measurement of the entropy. Also, the result depends on the volumes, and for instance a change of $\Delta V$ by $0.003$ cm$^3$ changes our entropy at 5 mK by $0.2\%$ of $\ln2$. Third, the value $s=1.08$ is reasonable, because the computed frequencies in \cite{cja} have errors, and because we have neglected the long exchanges. We will see in the next section that these can play the role of $s$. Finally, at these temperatures the term with $\kappa_2$ dominates, so what we test here is mostly $\kappa_2$, that is, the sum over pairs of exchanges from section 3, along with the fact that the next terms have the correct size.
+
+\section{The role of long exchanges}
+
+In this section we add exchanges of 6 atoms. In order to see their effect, it is useful to have one more measurement, namely the magnetic field which is needed at $T=0$ for aligning all the spins. We add $-h\sum_i\sigma^z_i$ to $H$, with $h=\mu B$ being now in millikelvins, one tesla being $0.778$ mK. We have:
+
+\begin{theorem}
+The state with all the spins parallel to the field is stable, with respect to flipping one spin, precisely when
+$$h\geq\frac{1}{2}\,\max_q\sum_{P\in E_x}-\varepsilon(P)J_P\left(1-\cos(q\cdot(P(x)-x))\right)$$
+where $E_x$ is the set of the exchanges moving a given atom $x$, and where $q$ is a wave vector.
+\end{theorem}
+
+\begin{proof}
+Let $e_x$ be the state where only the spin of $x$ is flipped. Then $Pe_x=e_{P(x)}$, so compared with the state having all the spins parallel, the energy of the wave $\sum_xe^{iq\cdot x}e_x$ is as follows, by using $J_P=J_{P^{-1}}$, and with the last term coming from the field:
+$$E(q)=\sum_{P\in E_x}\varepsilon(P)J_P\left(1-\cos(q\cdot(P(x)-x))\right)+2h$$
+
+But the state is stable when $E(q)\geq0$ for any $q$, and this gives the result.
+\end{proof}
+
+With our frequencies, the maximum is attained at the wave vector of the up-down order, and we obtain $h=9.0$ mK, or $B=11.6$ T. The measured field, obtained by extrapolation, is $19.7\pm0.4$ T \cite{fuk}, and the long exchanges are needed for explaining it, as pointed out there, and in \cite{chc}. In fact, the various measurements see the long exchanges in very different ways. With $g_l$ being the total frequency per atom of the exchanges of length $l$, made of steps between nearest neighbors, we have:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+measurement&contribution of the exchanges of length $l$\\
+\hline
+entropy, via $\kappa_2$&squares of the frequencies, and products with the others\\
+\hline
+susceptibility, via $\theta$&$\varepsilon g_ll(l-1)/2^{l-1}$\\
+\hline
+field aligning all the spins, $h$&$-\varepsilon g_ll$\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus the field is the best place where to look for long exchanges. We consider now the cycles of 6 atoms, with steps between nearest neighbors. There are 296 of them per atom, with both directions counted, of 7 types, and in order to have one parameter only, we assume that they all have the same frequency, namely $g/296$. The program {\tt long.py} counts them, and gives:
+
+\begin{proposition}
+With the above exchanges of $6$ atoms added to the $5$ types in section $2$, we have
+$$\kappa_2=1.191+0.201g+0.072g^2\quad,\quad\theta=-0.465-0.9375g\quad,\quad h=9.02+6g$$
+with everything being in millikelvins, and with $\kappa_2$ being in square millikelvins.
+\end{proposition}
+
+\begin{proof}
+The formula of $\kappa_2$ comes from Theorem 3.2, by counting the pairs of exchanges having at least 2 atoms in common. The formula of $\theta$ comes from Theorem 2.3, since $6\cdot5/2^5=0.9375$. As for $h$, at the wave vector of the up-down order each step between nearest neighbors contributes with $1-(-1)=2$, and this gives $\frac{1}{2}\cdot6g\cdot2=6g$, with the maximum being still at the same wave vector.
+\end{proof}
+
+In principle, the parallel state could become unstable in a more complicated way, by flipping many spins, before the field $h$ in Theorem 5.1. We show now that this does not happen, so that $h=9.024+6g$ is the exact value for the quantum crystal. For other models of helium-3, such results go back to \cite{het}:
+
+\begin{theorem}
+With the above exchanges, and with $g\geq0$, the state with all the spins parallel to the field has minimal energy, among all the states of the quantum crystal, precisely when $h\geq9.024+6g$.
+\end{theorem}
+
+\begin{proof}
+If $h<9.024+6g$ we can lower the energy by flipping one spin, as explained above. Conversely, let $M$ be the energy of the parallel state without field, minus $H$, let $n$ be the operator which counts the flipped spins, and $n_C$ the one which counts those on the atoms of a cycle $C$. The field costs $2hn$, so we must prove that $M\leq(18.048+12g)n$. By replacing the triples by pairs, as in section 3, we have $a=-0.720$ and $b=-0.733$, and $M$ becomes a sum over the pairs, quadruples and cycles of 6 atoms, with the 2 directions taken together, of the operators
+$$a(1-P)\quad,\quad b(1-P)\quad,\quad J_C(2-C-C^{-1})$$
+with $J_C$ being the frequency of $C$. The operators in the middle are negative, and can be ignored. Each pair of first neighbors is a side of 6 planar quadruples, so we can share the terms on the left between them, and the contribution of a planar quadruple $C$ becomes:
+$$M_C=0.28(2-C-C^{-1})-0.12\sum_{sides}(1-P)$$
+
+We claim that $M_C\leq0.64n_C$. Indeed, when $n_C=0$ we have $M_C=0$. When $n_C=1$ the flipped spin moves on a cycle of length 4, so the last sum equals $2-C-C^{-1}$, whose eigenvalues are at most 4, and we obtain $M_C\leq0.16\cdot4=0.64$. Finally, when $n_C\geq2$ we have $M_C\leq0.28\cdot4=1.12\leq0.64n_C$.
+
+As for the folded quadruples, and the cycles of 6 atoms, their contributions vanish when $n_C=0$, and are at most $4J_C$, so are at most $4J_Cn_C$. Now each atom belongs to 24 planar quadruples, to 24 folded ones, and to 888 cycles of 6 atoms, with the 2 directions taken together, and by summing we obtain
+$$M\leq\left(24\cdot0.64+24\cdot4\cdot0.028+888\cdot4\cdot\frac{g}{296}\right)n=(18.048+12g)n$$
+as desired.
+\end{proof}
+
+We can now compare with experiments. For the entropy we use the series from section 3, by changing only $\kappa_2$, and we record the biggest difference with the official scale between 5 and 12 mK, in units of $\ln2$. We do not use the parameter $s$ from section 4 anymore. The results are as follows:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$g$ (mK)&field (T)&difference for the entropy&$\theta$ (mK)\\
+\hline
+0&11.6&0.0064&$-0.47$\\
+\hline
+0.80&17.8&0.0015&$-1.22$\\
+\hline
+1.05&19.7&0.0020&$-1.45$\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus the measured field gives $g=1.05$ mK, and with this value the entropy is correct too, up to $0.2\%$ of $\ln2$, although the 2 measurements are very different, one being at high temperature with no field, and the other one at zero temperature, with a big field. However, some care is needed here. The entropy depends on the types of the cycles, and when giving the whole frequency $g=1.05$ mK to only one of the 7 types, the difference varies between $0.0016$ and $0.0053$, with the field and $\theta$ being unchanged. Also, we have neglected the contributions of the 6 atoms to $\kappa_3,\kappa_4,\kappa_5$. Thus $g$ should be regarded as an effective parameter, which stands for the longer cycles too. In what regards $\theta$, we obtain about $-1.4$ mK, while the experimental values, which are difficult to extract \cite{cal}, are between $-2.0$ and $-1.7$ mK, according to \cite{chc}. We have the following question:
+
+\begin{question}
+What are the frequencies of the exchanges with $6$ and more atoms, as functions of their length and shape, and are they compatible with the above $3$ measurements?
+\end{question}
+
+The computations in \cite{chc}, \cite{cja} go in this direction, with the exchanges of 7 and 8 atoms being important too \cite{chc}. Observe that when $g_l$ decays exponentially, the contributions to the field converge, and those to $\theta$ converge much faster.
+
+\section{Disorder at high temperature}
+
+At what temperatures can we be sure that there is no order? The series suggest a few mK, but this is not a proof. In this section we give a simple criterion, for exchanges of any length. We assume that these are invariant under translations, and we denote as before by $E_x$ the set of exchanges moving an atom $x$.
+
+\begin{lemma}
+Assume that we have numbers $y_P\geq0$, and $a>0$, such that for any atom $x$:
+$$\sum_{P\in E_x}y_P(1+a)^{l_P-1}\leq\ln(1+a)$$
+Then for any $x$, the sum of $\prod_{P\in C}y_P$, over the connected finite sets $C$ of exchanges which move $x$, is at most $a$.
+\end{lemma}
+
+\begin{proof}
+Let $A_n$ be the supremum over $x$ of the above sum over the sets $C$ having at most $n$ elements, and let $P_1,\ldots,P_k$ be the elements of such a set which move $x$. The other elements of $C$ form connected components, each of them containing at least one atom $y\neq x$ of some $P_i$, and 2 different components cannot contain the same atom $y$. Thus we have at most one component for each pair $(P_i,y)$, and by summing we obtain:
+$$1+A_n\leq\sup_x\sum_{k\geq0}\frac{1}{k!}\left(\sum_{P\in E_x}y_P(1+A_{n-1})^{l_P-1}\right)^k=\sup_x\exp\left(\sum_{P\in E_x}y_P(1+A_{n-1})^{l_P-1}\right)$$
+
+Now if $A_{n-1}\leq a$ this gives $1+A_n\leq1+a$, and we conclude by recurrence, starting with $A_0=0$.
+\end{proof}
+
+We can now prove our result. By order we mean here the fact that the magnetization, in a field of type $tf_x$, with $|f_x|\leq1$ depending on the atom, for instance with an arbitrary wave vector, does not vanish when $t\to0$, uniformly in $N$. For more on such expansions, for general quantum systems, we refer to \cite{ngf}.
+
+\begin{theorem}
+Assume that at a certain temperature $T$ we have, for some $a>0$:
+$$\sum_{P\in E_x}\left(e^{J_P/T}-1\right)e^{al_P}(1+a)^{l_P-1}<\ln(1+a)$$
+Then the free energy is analytic around $T$, in the $N\to\infty$ limit, and there is no magnetic order. With the $5$ frequencies in section $2$, this holds at any $T\geq0.56$ K.
+\end{theorem}
+
+\begin{proof}
+We expand $Z/2^N$ as in section 2. Each sequence $P_1,\ldots,P_n$ splits into connected components, and its trace is the product of the traces of these components. By counting the shuffles, we obtain
+$$\frac{Z}{2^N}=\sum_{\{A_1,\ldots,A_k\}}\zeta(A_1)\ldots\zeta(A_k)$$
+with the sum being over the families of disjoint sets of atoms, and with $\zeta(A)$ being the contribution of the connected sequences which move precisely the atoms in $A$. Since the traces are at most 1 in absolute value, by summing over the number of times that each exchange appears we have
+$$|\zeta(A)|\leq\sum_C\prod_{P\in C}\left(e^{J_P/T}-1\right)$$
+with the sum being over the connected sets $C$ of exchanges moving precisely $A$. By the above lemma, applied with $y_P=(e^{J_P/T}-1)e^{al_P}$, and since $|A|\leq\sum_{P\in C}l_P$, we obtain:
+$$\sum_{A\ni x}|\zeta(A)|e^{a|A|}\leq a$$
+
+But this is the condition of Koteck\'y and Preiss \cite{kpr}, which gives the convergence of the expansion of $\ln Z$, uniformly in $N$. The same holds for complex temperatures close to $T$, since our inequality is strict, and this gives the first assertion.
+
+Let us add now a field. With $D=\sum_xh_x\sigma^z_x$, which does not commute with $H$ when the numbers $h_x$ are different, consider the following 2 functions, the first one being the partition function:
+$$Z(h)=Tr\left(e^{-\beta H+D}\right)\quad,\quad Z'(h)=Tr\left(e^{-\beta H}e^D\right)$$
+
+The function $Z'$ can be expanded as above, with the traces being multiplied by the product over the cycles of $\cosh(\sum h_x)/\prod\cosh(h_x)$, after dividing by $\prod2\cosh(h_x)$. For complex numbers $|h_x|\leq r$, with $r$ small, this product is at most $e^{2r|A|}$ in absolute value. Now choose $c<a$ close to $a$, such that the sum in the statement is still smaller than $\ln(1+c)$, and then $r,\delta>0$ such that $2r+\delta<a-c$. By applying the lemma with $c$ instead of $a$, and with $y_P=(e^{J_P/T}-1)e^{(c+2r+\delta)l_P}$, we obtain the following estimate, for the numbers $\zeta_h(A)$ associated to $Z'$:
+$$\sum_{A\ni x}|\zeta_h(A)|e^{(c+\delta)|A|}\leq c$$
+
+Thus the expansion of $\ln Z'$ converges, uniformly in $N$ and in $|h_x|\leq r$. In particular with $h_x=tf_x$, since $Z'$ is even in $t$, we have $\ln Z'(t)-\ln Z'(0)\leq CNt^2$ for $t$ small. On the other hand, $\ln Z(t)$ is convex and even, and is smaller than $\ln Z'(t)$, by the Golden-Thompson inequality. We conclude that we have:
+$$0\leq\frac{\ln Z(t)-\ln Z(0)}{N}\leq Ct^2$$
+
+But a convex function satisfying this has derivative at most $4C|t|$, so the magnetization vanishes with $t$, uniformly in $N$. Finally, an atom belongs to 8 and 6 pairs, to 72 triples, and to 48 quadruples of each type, with both directions counted, and with $a=0.167$ the program {\tt theorems.py} gives the last assertion.
+\end{proof}
+
+In terms of permutations, this result says that the cycles are small, in the following sense:
+
+\begin{theorem}
+Under the assumptions of Theorem 6.2, and with the exchanges having bounded range, the signed probability for $2$ atoms $x,y$ to be in the same cycle satisfies
+$$\left|\frac{E\left[(-2)^{c(\sigma_\beta)}\delta_{x\sim y}\right]}{E\left[(-2)^{c(\sigma_\beta)}\right]}\right|\leq Ce^{-cd(x,y)}$$
+with $d(x,y)$ being the distance, and with $C,c>0$ being constants, not depending on $N$.
+\end{theorem}
+
+\begin{proof}
+By Theorem 2.4 the number on the left is the correlation $<\sigma^z_x\sigma^z_y>$. But this is the second derivative of $\ln Z'$ with respect to $h_x,h_y$, at 0, because $e^D$ appears as a factor in the definition of $Z'$, and because the first derivatives vanish at 0. In the expansion of $\ln Z'$, only the clusters of sets $A$ whose union contains both $x$ and $y$ contribute to this derivative. Since the exchanges have bounded range, and since the clusters are connected, the sum of the numbers $|A|$ over such a cluster is at least a constant times $d(x,y)$. Thus the factors $e^{\delta|A|}$ that we have in our estimate, in the previous proof, together with the Cauchy formula for the derivatives, on the domain $|h_x|,|h_y|\leq r$, give the result.
+\end{proof}
+
+Regarding now the temperature, 0.56 K is of course far from the truth, which is 1 mK. The method does not see the signs, and works for bosons as well, where we expect order below 15 mK or so. By using $a,b$ from section 3 instead of the triples, 0.56 K becomes 0.41 K. The interest in the result is rather in the fact that the exchanges can be arbitrary, with the condition being that their frequencies decay fast enough with the length, compared with the number of cycles of that length. For the true crystal this decay was discussed in \cite{chc}.
+
+\section{Colorings of the crystal}
+
+What happens at low temperature? Assume that each spin is up or down, along a given direction. We have then a coloring of the atoms with 2 colors, corresponding to a vector of the standard basis of $(\mathbb C^2)^{\otimes N}$. On such a vector, the average of a permutation $P$ is 1 when all the atoms moved by $P$ have the same color, and is 0 otherwise. The same holds for atoms having $n$ spin states, with $n$ colors. As before we work on a torus, which is now assumed to be big enough, and made of an even number of cubes in each direction. We are led in this way to the following notion:
+
+\begin{definition}
+The energy of a coloring of the crystal is the number
+$$E=-\sum_P\varepsilon(P)J_P$$
+with the sum being over the exchanges $P$ whose atoms have all the same color.
+\end{definition}
+
+Thus we have a coloring problem, where the pairs and quadruples do not want to be of the same color, and where the triples want to. We will use the 5 types of exchanges in section 2, with the 2 types of pairs being called first and second neighbors, at distances $\frac{\sqrt3}{2}$ and 1. Here are some basic examples, with 2 colors, with the numbers being those of the exchanges having the same color, per atom, with both directions counted, and with the energies being those of helium-3:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+coloring&$J_1$&$J_2$&$J_3$&$K$&$F$&energy (mK)\\
+\hline
+parallel&4&3&24&12&12&1.017\\
+\hline
+up-down&0&3&0&0&0&0.201\\
+\hline
+up-up-down-down&2&2&8&0&2&$-0.450$\\
+\hline
+diagonal up-up-down-down&2&0&0&0&0&0.960\\
+\hline
+\end{tabular}
+\end{center}
+
+Here up-up-down-down means that the atoms are colored according to their planes, which are orthogonal to an edge of the cube, with 2 planes up, 2 planes down, and so on. There are 12 such colorings, coming from the 3 possible directions, and from 4 translations. The diagonal version is similar, but with planes orthogonal to a big diagonal of the cube. In this latter coloring each atom has the color of 4 of its 8 first neighbors, and of none of its second neighbors. As for the usual up-up-down-down coloring, this manages to have many triples of the same color, but no planar quadruple. Here is the picture, with on the left the plane of the crystal used in section 1, and with on the right an octahedron, which is what we will need next:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[magenta,very thick,->] (0.000,-0.16)--(0.000,0.16);
+\draw[magenta,very thick,->] (1.414,-0.16)--(1.414,0.16);
+\draw[magenta,very thick,->] (2.828,-0.16)--(2.828,0.16);
+\draw[magenta,very thick,->] (4.242,-0.16)--(4.242,0.16);
+\draw[magenta,very thick,->] (0.707,0.34)--(0.707,0.66);
+\draw[magenta,very thick,->] (2.121,0.34)--(2.121,0.66);
+\draw[magenta,very thick,->] (3.535,0.34)--(3.535,0.66);
+\draw[blue,very thick,->] (0.000,1.16)--(0.000,0.84);
+\draw[blue,very thick,->] (1.414,1.16)--(1.414,0.84);
+\draw[blue,very thick,->] (2.828,1.16)--(2.828,0.84);
+\draw[blue,very thick,->] (4.242,1.16)--(4.242,0.84);
+\draw[blue,very thick,->] (0.707,1.66)--(0.707,1.34);
+\draw[blue,very thick,->] (2.121,1.66)--(2.121,1.34);
+\draw[blue,very thick,->] (3.535,1.66)--(3.535,1.34);
+\draw[magenta,very thick,->] (0.000,1.84)--(0.000,2.16);
+\draw[magenta,very thick,->] (1.414,1.84)--(1.414,2.16);
+\draw[magenta,very thick,->] (2.828,1.84)--(2.828,2.16);
+\draw[magenta,very thick,->] (4.242,1.84)--(4.242,2.16);
+\draw[magenta,very thick,->] (0.707,2.34)--(0.707,2.66);
+\draw[magenta,very thick,->] (2.121,2.34)--(2.121,2.66);
+\draw[magenta,very thick,->] (3.535,2.34)--(3.535,2.66);
+\draw[blue,very thick,->] (0.000,3.16)--(0.000,2.84);
+\draw[blue,very thick,->] (1.414,3.16)--(1.414,2.84);
+\draw[blue,very thick,->] (2.828,3.16)--(2.828,2.84);
+\draw[blue,very thick,->] (4.242,3.16)--(4.242,2.84);
+\draw[blue,very thick,->] (0.707,3.66)--(0.707,3.34);
+\draw[blue,very thick,->] (2.121,3.66)--(2.121,3.34);
+\draw[blue,very thick,->] (3.535,3.66)--(3.535,3.34);
+\draw[gray] (7.600,3.272)--(6.367,1.518);
+\draw[gray] (7.600,3.272)--(8.064,1.315);
+\draw[gray] (7.600,3.272)--(8.832,1.982);
+\draw[gray] (7.600,3.272)--(7.136,2.185);
+\draw[gray] (7.600,0.228)--(6.367,1.518);
+\draw[gray] (7.600,0.228)--(8.064,1.315);
+\draw[gray] (7.600,0.228)--(8.832,1.982);
+\draw[gray] (7.600,0.228)--(7.136,2.185);
+\draw[gray] (6.367,1.518)--(8.064,1.315);
+\draw[gray] (8.064,1.315)--(8.832,1.982);
+\draw[gray] (8.832,1.982)--(7.136,2.185);
+\draw[gray] (7.136,2.185)--(6.367,1.518);
+\fill[magenta] (7.600,3.272) circle (.085);
+\fill[blue] (7.600,0.228) circle (.085);
+\fill[magenta] (6.367,1.518) circle (.085);
+\fill[magenta] (8.064,1.315) circle (.085);
+\fill[magenta] (8.832,1.982) circle (.085);
+\fill[magenta] (7.136,2.185) circle (.085);
+\end{tikzpicture}
+
+{\small The up-up-down-down order: up (magenta), and down (blue), and an octahedron.}
+\end{center}
+
+The octahedra are as follows. Any 2 second neighbors, forming what we call the axis, have 4 common first neighbors, forming a square, and these 6 atoms form an octahedron. There are 3 octahedra per atom, and each exchange, of any of our 5 types, fits into an octahedron. With 2 colors there are 10 colored octahedra, up to symmetries and to exchanging the colors. We number them as follows, with the axis being vertical, and with the number 8 being used twice, because these 2 octahedra will have the same energy:
+
+\begin{center}
+\begin{tikzpicture}
+\draw[gray] (0.000,0.630)--(-0.510,-0.096);
+\draw[gray] (0.000,0.630)--(0.192,-0.180);
+\draw[gray] (0.000,0.630)--(0.510,0.096);
+\draw[gray] (0.000,0.630)--(-0.192,0.180);
+\draw[gray] (0.000,-0.630)--(-0.510,-0.096);
+\draw[gray] (0.000,-0.630)--(0.192,-0.180);
+\draw[gray] (0.000,-0.630)--(0.510,0.096);
+\draw[gray] (0.000,-0.630)--(-0.192,0.180);
+\draw[gray] (-0.510,-0.096)--(0.192,-0.180);
+\draw[gray] (0.192,-0.180)--(0.510,0.096);
+\draw[gray] (0.510,0.096)--(-0.192,0.180);
+\draw[gray] (-0.192,0.180)--(-0.510,-0.096);
+\fill[magenta] (0.000,0.630) circle (.08);
+\fill[magenta] (0.000,-0.630) circle (.08);
+\fill[magenta] (-0.510,-0.096) circle (.08);
+\fill[magenta] (0.192,-0.180) circle (.08);
+\fill[magenta] (0.510,0.096) circle (.08);
+\fill[magenta] (-0.192,0.180) circle (.08);
+\node at (0.000,-1.000) {1};
+\draw[gray] (1.560,0.630)--(1.050,-0.096);
+\draw[gray] (1.560,0.630)--(1.752,-0.180);
+\draw[gray] (1.560,0.630)--(2.070,0.096);
+\draw[gray] (1.560,0.630)--(1.368,0.180);
+\draw[gray] (1.560,-0.630)--(1.050,-0.096);
+\draw[gray] (1.560,-0.630)--(1.752,-0.180);
+\draw[gray] (1.560,-0.630)--(2.070,0.096);
+\draw[gray] (1.560,-0.630)--(1.368,0.180);
+\draw[gray] (1.050,-0.096)--(1.752,-0.180);
+\draw[gray] (1.752,-0.180)--(2.070,0.096);
+\draw[gray] (2.070,0.096)--(1.368,0.180);
+\draw[gray] (1.368,0.180)--(1.050,-0.096);
+\fill[magenta] (1.560,0.630) circle (.08);
+\fill[magenta] (1.560,-0.630) circle (.08);
+\fill[magenta] (1.050,-0.096) circle (.08);
+\fill[magenta] (1.752,-0.180) circle (.08);
+\fill[magenta] (2.070,0.096) circle (.08);
+\fill[blue] (1.368,0.180) circle (.08);
+\node at (1.560,-1.000) {2};
+\draw[gray] (3.120,0.630)--(2.610,-0.096);
+\draw[gray] (3.120,0.630)--(3.312,-0.180);
+\draw[gray] (3.120,0.630)--(3.630,0.096);
+\draw[gray] (3.120,0.630)--(2.928,0.180);
+\draw[gray] (3.120,-0.630)--(2.610,-0.096);
+\draw[gray] (3.120,-0.630)--(3.312,-0.180);
+\draw[gray] (3.120,-0.630)--(3.630,0.096);
+\draw[gray] (3.120,-0.630)--(2.928,0.180);
+\draw[gray] (2.610,-0.096)--(3.312,-0.180);
+\draw[gray] (3.312,-0.180)--(3.630,0.096);
+\draw[gray] (3.630,0.096)--(2.928,0.180);
+\draw[gray] (2.928,0.180)--(2.610,-0.096);
+\fill[magenta] (3.120,0.630) circle (.08);
+\fill[magenta] (3.120,-0.630) circle (.08);
+\fill[magenta] (2.610,-0.096) circle (.08);
+\fill[magenta] (3.312,-0.180) circle (.08);
+\fill[blue] (3.630,0.096) circle (.08);
+\fill[blue] (2.928,0.180) circle (.08);
+\node at (3.120,-1.000) {3};
+\draw[gray] (4.680,0.630)--(4.170,-0.096);
+\draw[gray] (4.680,0.630)--(4.872,-0.180);
+\draw[gray] (4.680,0.630)--(5.190,0.096);
+\draw[gray] (4.680,0.630)--(4.488,0.180);
+\draw[gray] (4.680,-0.630)--(4.170,-0.096);
+\draw[gray] (4.680,-0.630)--(4.872,-0.180);
+\draw[gray] (4.680,-0.630)--(5.190,0.096);
+\draw[gray] (4.680,-0.630)--(4.488,0.180);
+\draw[gray] (4.170,-0.096)--(4.872,-0.180);
+\draw[gray] (4.872,-0.180)--(5.190,0.096);
+\draw[gray] (5.190,0.096)--(4.488,0.180);
+\draw[gray] (4.488,0.180)--(4.170,-0.096);
+\fill[magenta] (4.680,0.630) circle (.08);
+\fill[magenta] (4.680,-0.630) circle (.08);
+\fill[magenta] (4.170,-0.096) circle (.08);
+\fill[blue] (4.872,-0.180) circle (.08);
+\fill[magenta] (5.190,0.096) circle (.08);
+\fill[blue] (4.488,0.180) circle (.08);
+\node at (4.680,-1.000) {4};
+\draw[gray] (6.240,0.630)--(5.730,-0.096);
+\draw[gray] (6.240,0.630)--(6.432,-0.180);
+\draw[gray] (6.240,0.630)--(6.750,0.096);
+\draw[gray] (6.240,0.630)--(6.048,0.180);
+\draw[gray] (6.240,-0.630)--(5.730,-0.096);
+\draw[gray] (6.240,-0.630)--(6.432,-0.180);
+\draw[gray] (6.240,-0.630)--(6.750,0.096);
+\draw[gray] (6.240,-0.630)--(6.048,0.180);
+\draw[gray] (5.730,-0.096)--(6.432,-0.180);
+\draw[gray] (6.432,-0.180)--(6.750,0.096);
+\draw[gray] (6.750,0.096)--(6.048,0.180);
+\draw[gray] (6.048,0.180)--(5.730,-0.096);
+\fill[magenta] (6.240,0.630) circle (.08);
+\fill[magenta] (6.240,-0.630) circle (.08);
+\fill[magenta] (5.730,-0.096) circle (.08);
+\fill[blue] (6.432,-0.180) circle (.08);
+\fill[blue] (6.750,0.096) circle (.08);
+\fill[blue] (6.048,0.180) circle (.08);
+\node at (6.240,-1.000) {5};
+\draw[gray] (7.800,0.630)--(7.290,-0.096);
+\draw[gray] (7.800,0.630)--(7.992,-0.180);
+\draw[gray] (7.800,0.630)--(8.310,0.096);
+\draw[gray] (7.800,0.630)--(7.608,0.180);
+\draw[gray] (7.800,-0.630)--(7.290,-0.096);
+\draw[gray] (7.800,-0.630)--(7.992,-0.180);
+\draw[gray] (7.800,-0.630)--(8.310,0.096);
+\draw[gray] (7.800,-0.630)--(7.608,0.180);
+\draw[gray] (7.290,-0.096)--(7.992,-0.180);
+\draw[gray] (7.992,-0.180)--(8.310,0.096);
+\draw[gray] (8.310,0.096)--(7.608,0.180);
+\draw[gray] (7.608,0.180)--(7.290,-0.096);
+\fill[magenta] (7.800,0.630) circle (.08);
+\fill[magenta] (7.800,-0.630) circle (.08);
+\fill[blue] (7.290,-0.096) circle (.08);
+\fill[blue] (7.992,-0.180) circle (.08);
+\fill[blue] (8.310,0.096) circle (.08);
+\fill[blue] (7.608,0.180) circle (.08);
+\node at (7.800,-1.000) {6};
+\draw[gray] (9.360,0.630)--(8.850,-0.096);
+\draw[gray] (9.360,0.630)--(9.552,-0.180);
+\draw[gray] (9.360,0.630)--(9.870,0.096);
+\draw[gray] (9.360,0.630)--(9.168,0.180);
+\draw[gray] (9.360,-0.630)--(8.850,-0.096);
+\draw[gray] (9.360,-0.630)--(9.552,-0.180);
+\draw[gray] (9.360,-0.630)--(9.870,0.096);
+\draw[gray] (9.360,-0.630)--(9.168,0.180);
+\draw[gray] (8.850,-0.096)--(9.552,-0.180);
+\draw[gray] (9.552,-0.180)--(9.870,0.096);
+\draw[gray] (9.870,0.096)--(9.168,0.180);
+\draw[gray] (9.168,0.180)--(8.850,-0.096);
+\fill[magenta] (9.360,0.630) circle (.08);
+\fill[blue] (9.360,-0.630) circle (.08);
+\fill[magenta] (8.850,-0.096) circle (.08);
+\fill[magenta] (9.552,-0.180) circle (.08);
+\fill[magenta] (9.870,0.096) circle (.08);
+\fill[magenta] (9.168,0.180) circle (.08);
+\node at (9.360,-1.000) {7};
+\draw[gray] (10.920,0.630)--(10.410,-0.096);
+\draw[gray] (10.920,0.630)--(11.112,-0.180);
+\draw[gray] (10.920,0.630)--(11.430,0.096);
+\draw[gray] (10.920,0.630)--(10.728,0.180);
+\draw[gray] (10.920,-0.630)--(10.410,-0.096);
+\draw[gray] (10.920,-0.630)--(11.112,-0.180);
+\draw[gray] (10.920,-0.630)--(11.430,0.096);
+\draw[gray] (10.920,-0.630)--(10.728,0.180);
+\draw[gray] (10.410,-0.096)--(11.112,-0.180);
+\draw[gray] (11.112,-0.180)--(11.430,0.096);
+\draw[gray] (11.430,0.096)--(10.728,0.180);
+\draw[gray] (10.728,0.180)--(10.410,-0.096);
+\fill[magenta] (10.920,0.630) circle (.08);
+\fill[blue] (10.920,-0.630) circle (.08);
+\fill[magenta] (10.410,-0.096) circle (.08);
+\fill[magenta] (11.112,-0.180) circle (.08);
+\fill[magenta] (11.430,0.096) circle (.08);
+\fill[blue] (10.728,0.180) circle (.08);
+\node at (10.920,-1.000) {8};
+\draw[gray] (12.480,0.630)--(11.970,-0.096);
+\draw[gray] (12.480,0.630)--(12.672,-0.180);
+\draw[gray] (12.480,0.630)--(12.990,0.096);
+\draw[gray] (12.480,0.630)--(12.288,0.180);
+\draw[gray] (12.480,-0.630)--(11.970,-0.096);
+\draw[gray] (12.480,-0.630)--(12.672,-0.180);
+\draw[gray] (12.480,-0.630)--(12.990,0.096);
+\draw[gray] (12.480,-0.630)--(12.288,0.180);
+\draw[gray] (11.970,-0.096)--(12.672,-0.180);
+\draw[gray] (12.672,-0.180)--(12.990,0.096);
+\draw[gray] (12.990,0.096)--(12.288,0.180);
+\draw[gray] (12.288,0.180)--(11.970,-0.096);
+\fill[magenta] (12.480,0.630) circle (.08);
+\fill[blue] (12.480,-0.630) circle (.08);
+\fill[magenta] (11.970,-0.096) circle (.08);
+\fill[magenta] (12.672,-0.180) circle (.08);
+\fill[blue] (12.990,0.096) circle (.08);
+\fill[blue] (12.288,0.180) circle (.08);
+\node at (12.480,-1.000) {8};
+\draw[gray] (14.040,0.630)--(13.530,-0.096);
+\draw[gray] (14.040,0.630)--(14.232,-0.180);
+\draw[gray] (14.040,0.630)--(14.550,0.096);
+\draw[gray] (14.040,0.630)--(13.848,0.180);
+\draw[gray] (14.040,-0.630)--(13.530,-0.096);
+\draw[gray] (14.040,-0.630)--(14.232,-0.180);
+\draw[gray] (14.040,-0.630)--(14.550,0.096);
+\draw[gray] (14.040,-0.630)--(13.848,0.180);
+\draw[gray] (13.530,-0.096)--(14.232,-0.180);
+\draw[gray] (14.232,-0.180)--(14.550,0.096);
+\draw[gray] (14.550,0.096)--(13.848,0.180);
+\draw[gray] (13.848,0.180)--(13.530,-0.096);
+\fill[magenta] (14.040,0.630) circle (.08);
+\fill[blue] (14.040,-0.630) circle (.08);
+\fill[magenta] (13.530,-0.096) circle (.08);
+\fill[blue] (14.232,-0.180) circle (.08);
+\fill[magenta] (14.550,0.096) circle (.08);
+\fill[blue] (13.848,0.180) circle (.08);
+\node at (14.040,-1.000) {9};
+\end{tikzpicture}
+
+{\small The octahedra colored with 2 colors, and their types.}
+\end{center}
+
+We can share the energy of the crystal between the octahedra, and there is some freedom here, because the triples appear in 2 ways in the octahedra, containing the axis or not. Consider indeed the following numbers, depending on a parameter $b$, with the values on the right being for helium-3, with $b=0.165$ mK:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+type&energy&helium-3 (mK)\\
+\hline
+1&$\frac{4J_1}{3}+J_2-8J_3+4K+4F$&$0.339$\\
+\hline
+2&$J_1+J_2-4J_3+2K+2F-b$&$0.198$\\
+\hline
+3&$\frac{2J_1}{3}+J_2-2J_3+F-b$&$-0.150$\\
+\hline
+4&$\frac{2J_1}{3}+J_2+2K-2b$&$0.617$\\
+\hline
+5&$\frac{J_1}{3}+J_2-b$&$0.062$\\
+\hline
+6&$J_2$&$0.067$\\
+\hline
+7&$\frac{2J_1}{3}-4J_3+2b$&$-0.150$\\
+\hline
+8&$\frac{2J_1}{3}-2J_3+b$&$0.085$\\
+\hline
+9&$\frac{2J_1}{3}$&$0.320$\\
+\hline
+\end{tabular}
+\end{center}
+
+With these numbers in hand, we have the following result:
+
+\begin{lemma}
+For any number $b$, the energy of a $2$-coloring of the crystal is the sum over the octahedra of the energies in the above table.
+\end{lemma}
+
+\begin{proof}
+A pair of first neighbors belongs to 6 octahedra, and a pair of second neighbors is the axis of precisely one octahedron, so we can give $J_1/6$ to each pair of first neighbors in the octahedron, and $J_2$ to its axis. A triple belongs to 3 octahedra, once containing the axis, and twice not. The energy of a triple being $-2J_3$, with the 2 directions counted, we give $-b$ to each of the 4 triples containing the axis, and $-(2J_3-b)/2$ to each of the other 8 triples. Finally, a planar quadruple belongs to one octahedron, and a folded one belongs to 2 octahedra, so we give $2K$ to each of the 2 planar quadruples, and $F$ to each of the 4 folded ones. By counting what has the same color, we obtain the table. For instance in the type 3 we have 4 pairs of first neighbors, the axis, 2 triples containing the axis, 2 other ones, and 1 folded quadruple, and the energy is $\frac{4J_1}{6}+J_2-2b-(2J_3-b)+F$, as indicated.
+\end{proof}
+
+We can see in the table that the minimum for helium-3 is attained by the types 3 and 7, with the energy per atom being $3\cdot(-0.15)=-0.45$ mK, which is that of up-up-down-down. In fact, we have the following result, valid for any number of colors:
+
+\begin{theorem}
+For the frequencies of helium-3, and for any number $n\geq2$ of colors, the energy per atom of any coloring is at least $-0.45$ mK. With $2$ colors the equality holds precisely for the $12$ colorings of type up-up-down-down. With $n\geq3$ colors, the equality holds when the planes orthogonal to an edge of the cube are grouped by $2$, with each group having its own color, different from that of the next group.
+\end{theorem}
+
+\begin{proof}
+With 2 colors, the lower bound follows from the above table. With $n\geq3$ colors there are more types, and for separating them we use a slightly different way of sharing the second neighbors, with $J_2+0.02$ mK for the axis, and with $-0.005$ mK for each edge of the square, which is allowed because each pair of second neighbors is the axis of one octahedron, and an edge of the square in 4 octahedra. With $b=0.175$ mK, the program {\tt octahedra.py} lists all the types, for $n\leq6$, which is enough because an octahedron has 6 atoms, and finds that the minimum is $-0.15$ mK, attained only by the types 3 and 7, with 2 colors.
+
+Consider now a coloring where all the octahedra are of type 3 or 7. Let $x$ be an atom, of color $c$, and consider the cube formed by its 8 first neighbors. Each face of this cube is the square of an octahedron having $x$ on its axis, so it is either of one color, or divided into 2 parallel edges, of 2 colors, one of them being $c$. Assume first that all the faces are of one color. Then the cube has one color $k$. If $k=c$, the second neighbors of $x$ do not have the color $c$. If $k\neq c$, these second neighbors all have the color $k$. In both cases, look at the octahedron having as axis an edge of the cube. This is of type 3, so its square, which contains $x$ and 2 second neighbors of $x$, both adjacent to $x$ in the square, must be divided into 2 parallel edges, of colors $k$ and $k'\neq k$. But in the first case $x$ has the color $k$, and its 2 neighbors in the square do not have it, contradiction. In the second case the 2 neighbors have the color $k$, and are opposite in the square, contradiction again.
+
+Thus a face of the cube is divided, and by looking at the adjacent faces, the whole cube is divided into 2 opposite faces, one of color $c$, and one of another color $c'$. This associates to $x$ a direction, among the 6 possible ones. Let now $y$ be a second neighbor of $x$, in the plane of $x$ orthogonal to this direction. The octahedron of axis $xy$ has a divided square, so it is of type 3, and $y$ has the color $c$. Also, this square is a face of the cube around $y$, and so $y$ has the same direction as $x$. Thus the planes have one color each, and the plane of $x$ has the color of precisely one of the 2 planes next to it, which gives the result.
+\end{proof}
+
+As an interesting feature, for $n\geq3$ the number of minimal colorings grows with the size of the crystal, since each group of 2 planes can choose its color, so the order is not complete. This does not happen for helium-3, where $n=2$. Observe also that on an infinite crystal, the equality case must be understood locally, with all the octahedra being of type 3 or 7, because changing the color of one atom does not change the energy per atom. Let us mention also that the exchanges of 6 atoms from section 5 do not disturb much the up-up-down-down order, because among the 296 ones per atom, only 4 have the same color.
+
+\section{Classification of the orders}
+
+We discuss now what happens for arbitrary frequencies. This is interesting because the frequencies of helium-3 depend on the pressure, and because there are other crystals with the same structure. We assume first that there are no folded quadruples, $F=0$. We have here a complete answer:
+
+\begin{theorem}
+Assume $F=0$, and let $J_1,J_2,J_3,K$ be arbitrary real numbers. The minimal energy per atom of the $2$-colorings of the crystal is the smallest of the numbers
+$$4J_1+3J_2-24J_3+12K\quad,\quad3J_2\quad,\quad2J_1+2J_2-8J_3\quad,\quad2J_1$$
+which are attained by the parallel, up-down, up-up-down-down, and diagonal up-up-down-down orders.
+\end{theorem}
+
+\begin{proof}
+Let $3e_1,3e_2,3e_3,3e_4$ be the energies of the diagonal up-up-down-down, up-down, parallel and up-up-down-down orders, and set $e=\min(e_1,e_2,e_3,e_4)$. We have to find $b$ such that all the energies in Lemma 7.2 are at least $e$. The types 1, 6, 9 do not depend on $b$, and have energies $e_3,e_2,e_1$. The types 7 and 8 give the following conditions on $b$:
+$$b\geq2J_3-\frac{J_1}{3}+\frac{e}{2}\quad,\quad b\geq2J_3-\frac{2J_1}{3}+e$$
+
+The second condition follows from the first one, because $e\leq e_1=\frac{2J_1}{3}$. The types 2, 3, 4, 5 give upper bounds for $b$, and by comparing with the first condition, a suitable $b$ exists when:
+$$\frac{3e}{2}\leq\frac{4J_1}{3}+J_2-6J_3+2K\quad,\quad\frac{3e}{2}\leq J_1+J_2-4J_3$$
+$$e\leq\frac{2J_1}{3}+\frac{J_2}{2}-2J_3+K\quad,\quad\frac{3e}{2}\leq\frac{2J_1}{3}+J_2-2J_3$$
+
+But the numbers on the right are respectively equal to:
+$$\frac{e_1}{4}+\frac{e_3}{2}+\frac{3e_4}{4}\quad,\quad\frac{3e_4}{2}\quad,\quad\frac{e_1}{2}+\frac{e_2}{4}+\frac{e_3}{4}\quad,\quad\frac{e_1}{4}+\frac{e_2}{2}+\frac{3e_4}{4}$$
+
+Since $e\leq e_i$ for any $i$, and since the sums of the coefficients are $\frac{3}{2},\frac{3}{2},1,\frac{3}{2}$, all the 4 inequalities hold, and this gives the result.
+\end{proof}
+
+Thus 4 orders suffice. When 2 of the above 4 numbers are equal, there can be other colorings with the same energy. For instance when $J_1=6$, $J_2=4$, $J_3=K=1$ all the orders except the parallel one have energy 12, and by using the formula in section 3 which replaces the triples by pairs, we see that the energy is always $12+Kc$, with $c$ being the number of planar quadruples of one color. Thus we can start with the up-down order, and change the colors of a few atoms, far away from each other, without changing the energy.
+
+Here are 2 pictures, with $J_1=0.48$ as for helium-3, and with $J_2=0.067$ as for helium-3 on the left, and with the bigger value $J_2=0.6$ on the right. The point is helium-3, without its folded quadruples:
+
+\begin{center}
+\begin{tikzpicture}[xscale=11,yscale=7.5]
+\foreach \s in {0,.68} {\draw[->] (\s,0)--(\s+.56,0) node[below] {$J_3$};\draw[->] (\s,0)--(\s,.6) node[right] {$K$};
+\foreach \x in {.2,.4} \draw (\s+\x,.008)--(\s+\x,-.008) node[below] {\x};
+\foreach \y in {.2,.4} \draw (\s+.006,\y)--(\s-.006,\y) node[left] {\y};}
+\draw[magenta,very thick] (.08,0)--(.1116,.0633)--(.1116,.55);\draw[magenta,very thick] (.1116,.0633)--(.4767,.55);
+\draw[magenta,very thick] (.795,0)--(.83,.07)--(.83,.55);\draw[magenta,very thick] (.83,.07)--(1.19,.55);
+\fill[blue] (.2,.28) circle [x radius=.008,y radius=.0117];
+\node[blue,left] at (.2,.28) {$^3$He};
+\node[rotate=90] at (.055,.3) {up-down};\node at (.262,.5) {\small up-up-down-down};\node at (.4,.15) {parallel};
+\node[rotate=90] at (.755,.3) {diagonal};\node at (.985,.5) {\small up-up-down-down};\node at (1.08,.15) {parallel};
+\end{tikzpicture}
+
+{\small The orders with minimal energy, depending on $J_3$ and $K$, in millikelvins.}
+\end{center}
+
+With more colors the answer is even simpler, because the orders up-down and diagonal up-up-down-down are replaced by those where the neighbors have different colors:
+
+\begin{theorem}
+Assume $F=0$, and $J_1,J_2,J_3,K\geq0$. For $n\geq4$ colors, the minimal energy per atom of the $n$-colorings of the crystal is the smallest of the numbers
+$$4J_1+3J_2-24J_3+12K\quad,\quad2J_1+2J_2-8J_3\quad,\quad0$$
+with $0$ being attained by a coloring where first and second neighbors have different colors.
+\end{theorem}
+
+\begin{proof}
+A coloring as in the statement is obtained as follows. With the atoms having integer coordinates, of the same parity, we color them according to this parity, and to the parity of the integer part of $(x+y+z)/2$. When moving to a first neighbor the first parity changes, and when moving to a second neighbor, the second one changes.
+
+For the lower bound, let $e$ be the smallest of the above numbers, divided by 3, and choose $b=2J_3-\frac{J_1}{3}+\frac{e}{2}$, so that the type 7 has energy $e$. With $n$ colors the energies in Lemma 7.2 are still those in the table, plus the following new ones, given by the octahedra where the axis has 2 colors, and by those where nothing except for some pairs has the same color:
+$$\frac{J_1}{2}-2J_3+b\quad,\quad\frac{J_1}{2}-J_3+\frac{b}{2}\quad,\quad\frac{J_1}{3}-J_3+\frac{b}{2}\quad,\quad\frac{kJ_1}{6}$$
+
+With $e\leq0$ and $J_1\geq0$, these numbers are all at least $e$. As for the old ones, the inequalities in the previous proof still hold, with $e_1,e_2\geq0$ being now replaced by $0$, because $e\leq0$.
+\end{proof}
+
+Finally, let us discuss the case $F\neq0$, which is that of helium-3. Here there are other orders too, when $F$ is big, but the region of up-up-down-down is easy to understand:
+
+\begin{theorem}
+Assume $J_1,J_2,J_3,K,F\geq0$. The order up-up-down-down has minimal energy, among the $2$-colorings, when the following conditions are satisfied:
+\begin{enumerate}
+\item $J_2+F\leq4J_3$, $2J_1+2F\leq J_2+8J_3$, $16J_3\leq2J_1+J_2+12K+10F$.
+\item $J_1+3F\leq6J_3$, $6J_3\leq J_1+6K+3F$, $J_2+4F\leq4J_3+6K$.
+\end{enumerate}
+In addition, the conditions $(1)$ are necessary. In particular, this holds for helium-3, and still holds when each of its $5$ frequencies changes by at most $18.6\%$, which is optimal.
+\end{theorem}
+
+\begin{proof}
+Let $e=\frac{2}{3}(J_1+J_2-4J_3+F)$, so that $3e$ is the energy of up-up-down-down, and choose as before $b=2J_3-\frac{J_1}{3}+\frac{e}{2}$. Then the types 3, 7 have energy $e$, and the conditions that the types 8 and 9, 6, 1 have energy at least $e$ are the 3 conditions in (1), in this order. As for the types 5, 2, 4, these give the 3 conditions in (2). The conditions (1) are necessary, because they say that the energy is smaller than for the diagonal, up-down and parallel orders. Finally, for helium-3 the last inequality in (1) reads $3.2\leq4.667$, in millikelvins. When the frequencies change by a proportion $r$, the worst case is $3.2(1+r)\leq4.667(1-r)$, which means $r\leq\frac{1467}{7867}\simeq0.1865$. The other 5 inequalities allow bigger changes, the next one being the second one in (1), with $r\leq0.24$, and this gives the last assertion.
+\end{proof}
+
+Thus helium-3 is well inside the region of up-up-down-down, and the closest competitor is the parallel order, when the triples are more frequent.
+
+\section{Order at low temperature}
+
+We go back now to quantum mechanics. The energy of colorings is what remains of $H$ when we keep only its diagonal part $D$. In order to come closer to helium-3, we can add a part of the other terms, which flip the spins:
+
+\begin{theorem}
+Consider the Hamiltonian $H_\lambda=D+\lambda(H-D)$, with $D$ being the diagonal part of $H$. There are numbers $\lambda_0,T_0>0$ such that for $|\lambda|\leq\lambda_0$ and $0<T\leq T_0$ the crystal is ordered, with at least $12$ different periodic equilibrium states, which are close to the $12$ colorings of type up-up-down-down.
+\end{theorem}
+
+\begin{proof}
+This follows from the general theory of the small quantum perturbations of classical models, developed in \cite{bku}, \cite{dff}. We group the atoms into blocks of $2\times2\times2$ cubes, so that each of the 12 colorings becomes constant, with the same colored block everywhere, and so that these 12 colored blocks are different. We must check 2 things:
+
+First, we need the Peierls condition, stating that the energy of a coloring is bigger than the minimal one by at least a constant times the number of blocks around which the coloring does not look like one of the 12 ones. By the table in Lemma 7.2, each octahedron which is not of type 3 or 7 costs at least $0.212$ mK. On the other hand, there is a distance $d$ such that when all the octahedra at distance at most $d$ from a block are of type 3 or 7, the coloring around the block is one of the 12 ones. Indeed, otherwise by compactness we would obtain a coloring of the infinite crystal, having only octahedra of type 3 or 7, but which is not one of the 12 ones around a certain block, and this contradicts the proof of Theorem 7.3. Since each octahedron is at distance at most $d$ from a bounded number of blocks, this gives the Peierls condition.
+
+Second, the theory requires a family of perturbations which separates the 12 ground states, and here we can add to $H$ small multiples of the projections onto 11 of the 12 colored blocks, which are diagonal. The theory gives then, when these multiples are 0, at least one stable phase, close to one of the 12 colorings. But these colorings are related by translations, rotations, and by flipping all the spins, which are symmetries of $H_\lambda$, so we have all the 12 phases.
+\end{proof}
+
+At $\lambda=0$ we can see how the order appears, by simulating the coloring model on a computer, with the program {\tt jump.c}. When the crystal is cooled, the order up-up-down-down appears all of a sudden, and by comparing the free energies of the 2 phases, with the program {\tt jump.py}, we obtain a transition at about 1 mK, for a crystal made of $8^3$ cubes. This is remarkably close to the transition of the true crystal, which is of the same type, and at about 1 mK too \cite{osy}. However, the entropy which is lost is not the same, being about $0.75\ln2$ in the coloring model, and $0.44\ln2$ in the true crystal \cite{osy}. Thus the spins which flip, which are absent in the coloring model, are important for the entropy, and the coincidence of the temperatures might be partly due to chance.
+
+This being said, the true crystal is at $\lambda=1$, and we have the following question:
+
+\begin{question}
+Do we have order at low temperature, of type up-up-down-down, up to $\lambda=1$?
+\end{question}
+
+For $\lambda=1$ the Hamiltonian is invariant under all the rotations of the spins, so in case of order we would have infinitely many ground states, and the above methods do not apply. In the case of pairs of neighbors only, where the order is up-down, the answer is given by the method of reflection positivity \cite{dls}, \cite{kls}, but the exchanges of 4 atoms have there the wrong sign. In what follows we approach the question from another direction, by allowing first the spins to rotate, but without quantum effects.
+
+\section{Spins in arbitrary directions}
+
+Assume that each atom $x$ has its spin pointing in the direction of a unit vector $v_x\in\mathbb R^3$, with no correlation between the atoms. With $g_{xy}=v_x\cdot v_y$, the averages of the operators $\frac{1}{2}(P+P^{-1})$ are as follows, for the pairs $xy$, triples $xyz$, and quadruples $xyzt$:
+$$\frac{1+g_{xy}}{2}\quad,\quad\frac{1+g_{xy}+g_{yz}+g_{zx}}{4}$$
+$$\frac{1+g_{xy}+g_{yz}+g_{zt}+g_{tx}+g_{xz}+g_{yt}+g_{xy}g_{zt}+g_{yz}g_{tx}-g_{xz}g_{yt}}{8}$$
+
+These formulas come from $P$ being a product of transpositions, and from the fact that the state of the atom $x$ is the matrix $\frac{1}{2}(1+v_x\cdot\sigma)$. When all the vectors are parallel or opposite we recover the energy of the colorings. We have the following result, extending Theorem 7.3:
+
+\begin{theorem}
+For the frequencies of helium-3, the energy per atom of a state where the spins point in arbitrary directions is at least $-0.45$ mK, with equality, on a torus as in section $7$, precisely for the up-up-down-down colorings, rotated by a global rotation.
+\end{theorem}
+
+\begin{proof}
+The octahedra are not enough here, and we use bigger pieces, formed by an atom $x$, its 8 first neighbors, and its 6 second neighbors. Such a piece contains 32 pairs of first neighbors, 8 of them containing $x$, called inner, and the other 24 called outer. It also contains 18 pairs of second neighbors, 60 triples, 24 planar quadruples and 24 folded ones. Each pair of first neighbors is inner in 2 pieces, and outer in 6 pieces, and the other exchanges belong to 6, 5, 4, 4 pieces respectively. Thus the energy is the sum over the pieces of the following quantity, with the sums being over the exchanges in the piece, with the 2 directions not distinguished, and with $<P>$ being the averages computed above:
+$$e=\sum_{inner}\frac{5J_1}{16}<P>+\sum_{outer}\frac{J_1}{16}<P>+\sum_{second}\frac{J_2}{6}<P>$$
+$$-\sum_{triples}\frac{2J_3}{5}<P>+\sum_{planar}\frac{K}{2}<P>+\sum_{folded}\frac{F}{2}<P>$$
+
+This is a polynomial of degree 2 in the numbers $g_{ij}$, with $1\leq i<j\leq15$, and we want to prove that $e\geq-0.45$. For this purpose we use the following matrices, which are all positive:
+$$(1,g_{ij})^t(1,g_{kl})\quad,\quad(g_{ij})\quad,\quad(g_{ik}g_{jl}-g_{il}g_{jk})$$
+
+Indeed, the first one is of the form $w^tw$, the second one is the matrix of the scalar products of the vectors $v_i$, and the third one, indexed by the pairs $i<j$ and $k<l$, is the matrix of the scalar products of the vectors $v_i\times v_j$. We look for a formula of the following type, with $M_r$ being these matrices, cut into blocks by using the 48 symmetries of the piece, with $Z_r$ being positive matrices with rational entries, and with $M_r^\gamma$ being obtained from $M_r$ by moving the vectors $v_i$ according to a symmetry $\gamma$:
+$$e+0.45=\frac{1}{48}\sum_\gamma\sum_rTr(Z_rM_r^\gamma)$$
+
+Since the left side vanishes for the up-up-down-down colorings, the matrices $Z_r$ must vanish on certain vectors, and we remove these vectors from the beginning. What remains is a semidefinite program, with 21 blocks, of size at most 11. By solving it numerically, and then by rounding, we obtain a solution with fractions, which is in the file {\tt certificate.txt}. The program {\tt vectors.py} checks, with fractions only, that the above formula holds, coefficient by coefficient, and that the matrices $Z_r$ are positive definite, on the vectors which were not removed.
+
+This gives the inequality. In the case of equality, all the terms $Tr(Z_rM_r^\gamma)$ vanish. Regarding the third family of matrices, no vector was removed there, and the program checks that the vectors used, moved by the 48 symmetries, generate the whole space of dimension 105. Thus $v_i\times v_j=0$ for any $i,j$ in the same piece. We conclude that all the vectors are parallel or opposite, so we have a coloring, and Theorem 7.3 applies.
+\end{proof}
+
+Observe that the above proof does not use the dimension 3, because the third family of matrices makes sense and is positive in any dimension. As for the true quantum crystal, its energy can be smaller, because the spins of different atoms can be correlated. We have the following estimates:
+
+\begin{theorem}
+For the frequencies of helium-3, the smallest energy per atom of $H$ satisfies
+$$-1.044<E_0\leq-\frac{132969}{256000}=-0.5194\ldots$$
+in millikelvins, on any big enough torus as in section $7$, with sides which are multiples of $2$.
+\end{theorem}
+
+\begin{proof}
+For the lower bound we use a method of Anderson \cite{and}. We write $H$ as a sum over the pieces of 15 atoms of an operator $M$ acting on $(\mathbb C^2)^{\otimes15}$, by sharing the exchanges as in the previous proof, but now with different coefficients, depending on the position of the exchange in the piece. If $M\geq-1.044$, this gives the lower bound for $E_0$. Now $M$ commutes with the rotations of the spins, so it is enough to look at the states having 7 spins up, forming a space of dimension 6435, which splits into 8 parts, by using the changes of signs of the 3 coordinates. For each part the program {\tt quantum.py} finds an integer matrix $Q$ such that $M+1.044$ is, up to a scalar, $QQ^t$ plus a matrix with dominant diagonal, computed with integers. Thus $M+1.044>0$, as desired.
+
+For the upper bound, consider the up-up-down-down order, with planes orthogonal to the first direction. With the atoms having integer coordinates of the same parity, we couple each odd atom $x$ to the atom $x+(1,1,1)$, and we choose the order such that these 2 atoms always have opposite spins. We consider then the product over these pairs of the states
+$$\frac{e_{up}\otimes e_{down}+t\,e_{down}\otimes e_{up}}{\sqrt{1+t^2}}$$
+with $t\in\mathbb R$, and with the first vector being the one of the up-up-down-down order. The average of an exchange $P$ in such a state is a finite sum, over the states of the pairs touched by $P$. By replacing the triples by pairs of atoms, as in section 3, and with $u=t/(1+t^2)$, the sums of these averages per atom, for the first neighbors, second neighbors, planar quadruples, and folded quadruples, are:
+$$2+u-u^2\quad,\quad2-2u^2\quad,\quad6u(1+u)(1-2u^2)\quad,\quad2+4u-4u^2-4u^3-4u^4$$
+
+These formulas are checked by the program {\tt dimers.py}. We obtain the following energy per atom, in units of $10^{-3}$ mK, and by taking $u=-\frac{1}{8}$ we obtain the upper bound in the statement:
+$$E=-450+1072u+3754u^2-3472u^3-3472u^4$$
+
+Observe that at $u=0$ we have the energy $-0.45$ mK of the up-up-down-down coloring.
+\end{proof}
+
+Thus the quantum effects lower the energy by at least $0.069$ mK. The true value of $E_0$ can be estimated from experiments. Indeed, by thermodynamics the difference between the energies at $T=\infty$ and at $T=0$ is the integral of $\ln2-S$ over all the temperatures. By taking $S=0$ below the transition, at about 0.93 mK, then the entropy from section 4 up to 12 mK, and then our series, this integral is about $0.64+0.42+0.05=1.11$ mK. Now since the average of $H$ at $T=\infty$ is $\kappa_1=0.32$ mK per atom, we obtain $E_0\simeq-0.8$ mK, which is between our bounds. This is of course only an estimate, but it shows that the quantum effects are big, and we have here another way of understanding why the question in section 9 is difficult.
+
+For atoms having $n$ spin states, the analogue of the vectors $v_x$ are the unit vectors of $\mathbb C^n$, and a cycle $x_1\ldots x_l$ has as average the product of the scalar products $<v_{x_i},v_{x_{i+1}}>$. We have here the following question:
+
+\begin{question}
+What are the states of minimal energy for $n\geq3$, with the vectors $v_x\in\mathbb C^n$ being arbitrary?
+\end{question}
+
+By Theorem 7.3 the colorings with $n$ colors have energy at least $-0.45$ mK, but we do not know if the other states can do better.
+
+\section{Tilting by a magnetic field}
+
+In this section we add a magnetic field, as in section 5. The spins which are opposite cannot profit from a field parallel to them, and it is better for them to be orthogonal to the field, and then to tilt towards it. We are led in this way to the following construction. We start with a 2-coloring, and we choose 2 unit vectors $v,v'\in\mathbb R^3$, having the same component $m\in[0,1]$ in the direction of the field, and opposite components in the orthogonal plane. The atoms of the first color have the spin in the direction $v$, and the other ones have it in the direction $v'$. We have then:
+
+\begin{theorem}
+The energy of a $2$-coloring, tilted as above, with magnetization $m$, is
+$$E(m)=-\sum_P\varepsilon(P)J_P\,m^{c(P)}$$
+with $c(P)$ being the number of changes of color, when going once around the cycle $P$.
+\end{theorem}
+
+\begin{proof}
+The spins are represented by the unit vectors $w=(\cos\frac{t}{2},\sin\frac{t}{2})$ and $w'=(\cos\frac{t}{2},-\sin\frac{t}{2})$ of $\mathbb C^2$, with $t$ being the angle with the field, so that $m=\cos t$, and their scalar product is $\cos^2\frac{t}{2}-\sin^2\frac{t}{2}=m$. Now the average of a cycle $P$ is the product of the scalar products of the consecutive vectors, along the cycle, and so is $m$ to the number of changes of color.
+\end{proof}
+
+At $m=0$ we recover the energy of the coloring, and at $m=1$ we have parallel spins. For helium-3, with the exchanges of 6 atoms from section 5 added, having total frequency $g$, we obtain by counting the following energies per atom, for up-down, and for up-up-down-down, with the program being {\tt field.py}:
+$$E(m)=0.201-2.880m^2+3.696m^4+gm^6$$
+$$E(m)=-0.450+1.411m^2+0.056m^4+\frac{g}{74}(1+36m^2+36m^4+m^6)$$
+
+These energies are equal at $m=1$, where all the spins are parallel, and their difference is given by the following formula, with the first one minus the second one on the left:
+$$(m^2-1)\left[3.640m^2-0.651+\frac{g}{74}(73m^4+37m^2+1)\right]$$
+
+In a field $h=\mu B$ we must minimize $E(m)-hm$, in both cases. For up-down there is a surprise, because the minimum at $h=0$ is not at $m=0$, but at $m=0.62$ when $g=0$. Thus this order has a big magnetization, without any field, but its energy is $-0.36$ mK, bigger than that of up-up-down-down. When adding a small field, the up-down order wins, and we have:
+
+\begin{theorem}
+Consider the tilted up-down and up-up-down-down orders, for helium-3, with the exchanges in section $2$, or with the $6$ atoms added, with $g=1.05$ mK. There are fields $B_1<B_2$, given by
+$$B_1=0.19\ {\rm T}\quad,\quad B_2=11.6\ {\rm T}$$
+in the first case, and by $B_1=0.29$ T, $B_2=19.7$ T in the second case, such that up-up-down-down has smaller energy for $B<B_1$, and up-down has smaller energy for $B_1<B<B_2$, with a jump of the magnetization at $B_1$. For $B\geq B_2$ both states have all the spins parallel.
+\end{theorem}
+
+\begin{proof}
+For the above polynomials, the minimum over $m$ of $E(m)-hm$ is a concave function of $h$, whose derivative is $-m$. For up-up-down-down the minimum is attained at a value of $m$ which starts from 0 and increases with $h$, and for up-down we have $m\geq0.58$. Thus, as long as $m\leq0.43$ for up-up-down-down, the difference of the 2 minima is strictly monotone, and it vanishes once, at the indicated field, computed by the program {\tt field.py}. When $m\geq0.43$ for up-up-down-down, up-down wins as well, because by the above formula its energy is smaller at the same $m$, as long as $m<1$. Finally, we have $m=1$ starting from $h=E'(1)=9.024+6g$, which is the field in Theorem 5.3.
+\end{proof}
+
+By Theorem 5.3, the field $B_2$ is the exact one for the quantum crystal as well. Here is the picture of the magnetization, depending on the field, in the 2 cases:
+
+\begin{center}
+\begin{tikzpicture}[xscale=.55,yscale=3.2]
+\draw[->] (0,0)--(22.5,0) node[right] {$B$ (T)};
+\draw[->] (0,0)--(0,1.18) node[right] {$m$};
+\foreach \x in {5,10,15,20} \draw (\x,.02)--(\x,-.02) node[below] {\x};
+\draw (.12,1)--(-.12,1) node[left] {1};\draw (.12,.5)--(-.12,.5) node[left] {.5};
+\draw[blue,thick] (0,0)--(.19,.053);\draw[blue,thick,dashed] (.19,.053)--(.19,.637);
+\draw[blue,thick] plot[smooth] coordinates {(.19,.637) (1,.683) (2,.731) (3,.771) (4,.807) (6,.868) (8,.920) (10,.967) (11,.988) (11.59,1)};\draw[blue,thick] (11.59,1)--(21.5,1);
+\draw[magenta,very thick] (0,0)--(.29,.058);\draw[magenta,very thick,dashed] (.29,.058)--(.29,.600);
+\draw[magenta,very thick] plot[smooth] coordinates {(.29,.600) (1,.635) (2,.676) (3,.710) (4,.740) (6,.790) (8,.832) (10,.868) (12,.901) (14,.930) (16,.956) (18,.981) (19,.992) (19.69,1)};\draw[magenta,very thick] (19.69,1)--(21.5,1);
+\node[blue] at (6.5,.96) {$g=0$};\node[magenta] at (14.2,.84) {$g=1.05$};
+\end{tikzpicture}
+
+{\small The magnetization, with the exchanges in section 2, and with those of 6 atoms added.}
+\end{center}
+
+The true crystal does the same. In a small field, there is a sudden transition from up-up-down-down to a tilted up-down order \cite{tan}, and then the magnetization increases \cite{ogr}, up to the field $B_2$, for which the measured value is 19.7 T \cite{fuk}. The 2 tilted orders were studied in the mean field approximation in \cite{gos}, with exchanges of up to 6 atoms. At positive temperature, the 2 orders were studied by simulations in \cite{szk}, with classical spins. We have the following question:
+
+\begin{question}
+Are the above $2$ orders the only ones, for spins in arbitrary directions, in a field?
+\end{question}
+
+At $B=0$, and with $g=0$, the answer is given by Theorem 10.1, which excludes any competitor. For $B\neq0$ the method there should apply too, but the sums of squares are more complicated, because the field gives terms which are linear in the vectors $v_x$.
+
+\section{When everybody trades places}
+
+We discuss now a model which can be solved exactly, where the $N$ atoms have no geometry, and any $l$ of them can trade places. For pairs this is the well-known Heisenberg model on the complete graph, solved in \cite{bjo}, \cite{tpr}. Let $C_l\subset S_N$ be the set of cycles of length $l$, and consider the following Hamiltonian, with $g_l\geq0$ being the total frequency per atom of the $l$-cycles, and $L$ being the maximal length:
+$$H=-N\sum_{l=2}^L\frac{\varepsilon_lg_l}{|C_l|}\sum_{P\in C_l}P$$
+
+Here we take $\varepsilon_l=(-1)^{l-1}$ for helium-3, and $\varepsilon_l=1$ for bosons. We will need the entropy of a coin, and the probability for $l$ such coins to give the same result, namely:
+$$S(m)=-\frac{1+m}{2}\ln\frac{1+m}{2}-\frac{1-m}{2}\ln\frac{1-m}{2}\quad,\quad\varphi_l(m)=\left(\frac{1+m}{2}\right)^l+\left(\frac{1-m}{2}\right)^l$$
+
+\begin{theorem}
+In the $N\to\infty$ limit, the free energy per atom of this model is
+$$f(T)=\min_{0\leq m\leq1}\left[-\sum_l\varepsilon_lg_l\varphi_l(m)-T\,S(m)\right]$$
+with the minimum being attained at the magnetization $m=2s/N$, with $s$ being the total spin.
+\end{theorem}
+
+\begin{proof}
+The Hamiltonian commutes with $S_N$, and with the rotations of the spins. By Schur-Weyl duality the space $(\mathbb C^2)^{\otimes N}$ is a direct sum of representations indexed by the total spin $s=mN/2$, the multiplicity being $2s+1$ times the dimension of the representation of $S_N$ given by the Young diagram with rows $\frac{N}{2}\pm s$. This dimension is $e^{NS(m)}$, up to a polynomial factor. The average of the $l$-cycles acts there as a scalar, which is the normalized character of an $l$-cycle, and by \cite{vke} this converges to $\varphi_l(m)$, uniformly in $m$. Thus $Z$ is a sum of at most $N$ terms, of the form $\exp[N(\sum_l\varepsilon_lg_l\varphi_l(m)+TS(m)+o(1))/T]$, and the biggest one gives the result.
+\end{proof}
+
+This result is a particular case of the general theory in \cite{brr}, dealing with arbitrary conjugacy classes. Regarding the magnetization, without field this is the length of the total spin, whose direction is arbitrary. In a small field, the total spin points in the direction of the field, and when there are several values of $m$ which attain the minimum, the biggest one is selected.
+
+The function that we minimize is also the energy, minus $T$ times the entropy, of independent spins having magnetization $m$, on any crystal with the same total frequencies $g_l$. Thus, by the Gibbs variational principle, for the true crystal we have $f\leq f_{model}$, with the same $g_l$. As for the ordering, let us look at small $m$. We have the following formulas:
+$$\varphi_l(m)=2^{1-l}\sum_{k\ {\rm even}}\binom{l}{k}m^k\quad,\quad S(m)=\ln2-\sum_{k\geq2\ {\rm even}}\frac{m^k}{k(k-1)}$$
+
+Thus the coefficient of $m^2$ is $(T-\theta)/2$ with $\theta=\sum_l\varepsilon_lg_ll(l-1)/2^{l-1}$, which is the same as in section 2. For helium-3 there is no order of this type at any $T$, because the energy is, up to a constant, $0.2325m^2+0.462m^4$, so the minimum is at $m=0$. This is normal, since the true order is not ferromagnetic. For bosons we have the following result, which can be deduced as well from \cite{jkr}, where the same minimization problem appears, for the Potts model:
+
+\begin{theorem}
+For bosons with exchanges of a single length $l$, and with $\theta_l=g\,l(l-1)/2^{l-1}$, the magnetization $m$ in the above model is as follows:
+\begin{enumerate}
+\item For $l=2,3$ we have $m=0$ at $T\geq\theta_l$, and $m\simeq c\,(\theta_l-T)^{1/2}$ just below.
+\item For $l=4$ we have $m=0$ at $T\geq\theta_4$, and $m\simeq c\,(\theta_4-T)^{1/4}$ just below.
+\item For $l\geq5$ there is a jump of $m$, from $0$ to a positive value, at a temperature $T_l>\theta_l$. When $l\to\infty$ we have $T_l\to g/\ln2$, and after the jump $m\to1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We have $m=0$ precisely when $g(\varphi_l(m)-\varphi_l(0))\leq T(\ln2-S(m))$ for any $m$. By using the above formulas, and the identity $\binom{l}{k}k(k-1)=l(l-1)\binom{l-2}{k-2}$, this condition reads:
+$$\theta_l\sum_{k\geq2\ {\rm even}}\binom{l-2}{k-2}\frac{m^k}{k(k-1)}\leq T\sum_{k\geq2\ {\rm even}}\frac{m^k}{k(k-1)}$$
+
+For $l\leq4$ the binomial coefficients are at most 1, so the condition is $T\geq\theta_l$. Just below $\theta_l$, the first term which is not the same on both sides is $m^4$ for $l=2,3$, where $\binom{l-2}{2}=0$, and is $m^6$ for $l=4$, where $\binom{2}{2}=1$ and $\binom{2}{4}=0$. By minimizing we obtain $m^2\simeq3(\theta_l-T)/\theta_l$ for $l=2,3$, and $m^4\simeq5(\theta_4-T)/\theta_4$ for $l=4$. Assume now $l\geq5$, and consider the following function, with $R(0)=\theta_l$:
+$$R(m)=g\,\frac{\varphi_l(m)-\varphi_l(0)}{\ln2-S(m)}$$
+
+We have $m=0$ precisely when $T\geq T_l$, with $T_l$ being the maximum of $R$. Since $\binom{l-2}{2}>1$, this function increases for small $m$, so $T_l>\theta_l$, and at $T_l$ the point $m=0$ is still a strict local minimum, and another minimum is attained at the point $m>0$ where $R$ is maximal, so $m$ jumps. Finally, since $\ln2-S(m)\geq m^2/2$, on an interval $[0,1-\eta]$ the function $R$ is at most $g$ times the maximum of $\varphi_l''$, which goes to 0 when $l\to\infty$. Since $R(1)\to g/\ln2$, this gives $m\to1$ and $T_l\to g/\ln2$.
+\end{proof}
+
+For instance $T_5=1.4407\,g$, where $m$ jumps to $0.864$. Here is the picture, for $l=3,4,5$:
+
+\begin{center}
+\begin{tikzpicture}[xscale=7,yscale=3.4]
+\draw[->] (.5,0)--(1.62,0) node[right] {$T/g$};
+\draw[->] (.5,0)--(.5,1.15) node[right] {$m$};
+\foreach \x in {.75,1,1.25,1.5} \draw (\x,.02)--(\x,-.02) node[below] {\x};
+\draw (.507,1)--(.493,1) node[left] {1};
+\draw[brown,very thick] plot[smooth] coordinates {(0.5000,0.995) (0.6000,0.986) (0.7000,0.969) (0.8000,0.944) (0.9000,0.907) (1.0000,0.859) (1.1000,0.794) (1.2000,0.710) (1.3000,0.598) (1.4200,0.391) (1.4500,0.312) (1.4700,0.243) (1.4850,0.173) (1.4950,0.100) (1.5,0)};
+\draw[blue,very thick] plot[smooth] coordinates {(0.5000,0.999) (0.7000,0.993) (0.8000,0.985) (0.9000,0.972) (1.0000,0.953) (1.1000,0.925) (1.2000,0.884) (1.3000,0.821) (1.4200,0.680) (1.4500,0.612) (1.4700,0.544) (1.4850,0.462) (1.4950,0.355) (1.4995,0.201) (1.5,0)};
+\draw[magenta,very thick] plot[smooth] coordinates {(0.5000,1.000) (0.7000,0.998) (0.8000,0.996) (0.9000,0.992) (1.0000,0.984) (1.1000,0.973) (1.2000,0.957) (1.3000,0.932) (1.4200,0.879) (1.4407,0.864)};
+\draw[magenta,thick,dashed] (1.4407,.864)--(1.4407,0);
+\node[brown] at (1.1,.62) {$l=3$};\node[blue] at (1.57,.45) {$l=4$};\node[magenta] at (1.55,.93) {$l=5$};
+\end{tikzpicture}
+
+{\small Magnetization of bosons which trade places by $l$ (temperature in units of $g$).}
+\end{center}
+
+Thus for bosons which trade places by many at a time, the magnetism appears all of a sudden, as in helium-3, but for a different reason. In helium-3 the signs do not allow the parallel spins, and the order which wins is up-up-down-down.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{and}P.W. Anderson, Limits on the energy of the antiferromagnetic ground state, {\em Phys. Rev.} {\bf 83} (1951), 1260.
+
+\bibitem{bge}G.A. Baker, H.E. Gilbert, J. Eve and G.S. Rushbrooke, On the Heisenberg spin 1/2 ferromagnetic models, {\em Phys. Lett. A} {\bf 25} (1967), 207--209.
+
+\bibitem{bip}Bureau International des Poids et Mesures, Supplementary information for the realization of the PLTS-2000, bipm.org.
+
+\bibitem{bjo}J.E. Bj\"ornberg, The free energy in a class of quantum spin systems and interchange processes, {\em J. Math. Phys.} {\bf 57} (2016), 073303.
+
+\bibitem{brr}J.E. Bj\"ornberg, H. Rosengren and K. Ryan, Heisenberg models and Schur-Weyl duality, {\em Adv. Appl. Math.} {\bf 151} (2023), 102572.
+
+\bibitem{bku}C. Borgs, R. Koteck\'y and D. Ueltschi, Low temperature phase diagrams for quantum perturbations of classical spin systems, {\em Comm. Math. Phys.} {\bf 181} (1996), 409--446.
+
+\bibitem{cal}S.M. Callahan, Exchange interactions in solid $^3$He on a parallel computer, PhD thesis, California Institute of Technology (1989).
+
+\bibitem{chc}L. C\^andido, G.Q. Hai and D.M. Ceperley, Effect of long cyclic exchanges on the magnetic properties of bcc $^3$He, {\em Phys. Rev. B} {\bf 84} (2011), 064515.
+
+\bibitem{cja}D.M. Ceperley and G. Jacucci, Calculation of exchange frequencies in bcc $^3$He with the path-integral Monte Carlo method, {\em Phys. Rev. Lett.} {\bf 58} (1987), 1648--1651.
+
+\bibitem{cbh}M.C. Cross and R.N. Bhatt, Diagonalization of an exchange Hamiltonian for 16 $^3$He spins, {\em J. Low Temp. Phys.} {\bf 57} (1984), 573--587.
+
+\bibitem{dff}N. Datta, R. Fern\'andez and J. Fr\"ohlich, Low-temperature phase diagrams of quantum lattice systems. I. Stability for quantum perturbations of classical systems with finitely-many ground states, {\em J. Stat. Phys.} {\bf 84} (1996), 455--534.
+
+\bibitem{dls}F.J. Dyson, E.H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, {\em J. Stat. Phys.} {\bf 18} (1978), 335--383.
+
+\bibitem{esl}D. Elboim and A. Sly, Infinite cycles in the interchange process in five dimensions, \mbox{arXiv:2211.17023}.
+
+\bibitem{fey}R.P. Feynman, Atomic theory of the $\lambda$ transition in helium, {\em Phys. Rev.} {\bf 91} (1953), 1291--1301.
+
+\bibitem{fuk}H. Fukuyama, K. Yawata, T. Momoi, H. Ikegami and H. Ishimoto, Nuclear magnetic orderings and frustration in bcc $^3$He in high magnetic fields, \mbox{arXiv:cond-mat/0505177}.
+
+\bibitem{gos}H. Godfrin and D.D. Osheroff, Multiple-spin-exchange calculation of the $T=0$ properties of solid $^3$He, {\em Phys. Rev. B} {\bf 38} (1988), 4492--4503.
+
+\bibitem{guw}C. Goldschmidt, D. Ueltschi and P. Windridge, Quantum Heisenberg models and their probabilistic representations, {\em Contemp. Math.} {\bf 552} (2011), 177--224.
+
+\bibitem{gre}D.S. Greywall, Specific heat of normal liquid $^3$He, {\em Phys. Rev. B} {\bf 27} (1983), 2747--2766.
+
+\bibitem{gri}E.R. Grilly, Pressure-volume-temperature relations in liquid and solid $^3$He, {\em J. Low Temp. Phys.} {\bf 4} (1971), 615--635.
+
+\bibitem{hal}W.P. Halperin, C.N. Archie, F.B. Rasmussen, R.A. Buhrman and R.C. Richardson, Observation of nuclear magnetic order in solid $^3$He, {\em Phys. Rev. Lett.} {\bf 32} (1974), 927--930.
+
+\bibitem{han}D.C. Handscomb, The Monte Carlo method in quantum statistical mechanics, {\em Proc. Cambridge Philos. Soc.} {\bf 58} (1962), 594--598.
+
+\bibitem{het}J.H. Hetherington, The exact critical field for ring exchange Hamiltonians in $^3$He, {\em Physica B+C} {\bf 108} (1981), 855--856.
+
+\bibitem{jkr}B. Jahnel, C. K\"ulske, E. Rudelli and J. Wegener, Gibbsian and non-Gibbsian properties of the generalized mean-field fuzzy Potts-model, {\em Markov Process. Related Fields} {\bf 20} (2014), 601--632.
+
+\bibitem{kls}T. Kennedy, E.H. Lieb and B.S. Shastry, Existence of N\'eel order in some spin-$1/2$ Heisenberg antiferromagnets, {\em J. Stat. Phys.} {\bf 53} (1988), 1019--1030.
+
+\bibitem{kpr}R. Koteck\'y and D. Preiss, Cluster expansion for abstract polymer models, {\em Comm. Math. Phys.} {\bf 103} (1986), 491--498.
+
+\bibitem{nak}H. Nakano, Thermostatistical theory of nuclear spin structure in solid $^3$He, {\em Progr. Theoret. Phys. Suppl.} {\bf 87} (1986), 256--267.
+
+\bibitem{ngf}T.X. Nguyen and R. Fern\'andez, High-temperature cluster expansion for classical and quantum spin lattice systems with multi-body interactions, {\em J. Stat. Phys.} {\bf 191} (2024), article 13.
+
+\bibitem{ocf}D.D. Osheroff, M.C. Cross and D.S. Fisher, Nuclear antiferromagnetic resonance in solid $^3$He, {\em Phys. Rev. Lett.} {\bf 44} (1980), 792--795.
+
+\bibitem{ogr}D.D. Osheroff, H. Godfrin and R. Ruel, Magnetization of solid helium-3 from 0.2 to 11 T, {\em Phys. Rev. Lett.} {\bf 58} (1987), 2458--2461.
+
+\bibitem{osy}D.D. Osheroff and C. Yu, The melting pressure and entropy of spin ordered solid $^3$He, {\em Phys. Lett. A} {\bf 77} (1980), 458--460.
+
+\bibitem{pom}I. Pomeranchuk, On the theory of liquid $^3$He, {\em Zh. Eksp. Teor. Fiz.} {\bf 20} (1950), 919--924.
+
+\bibitem{rbd}A.L. Reesink, H. van Beelen and M. Durieux, A thermodynamic inspection of the new Provisional Low Temperature Scale from 0.9 mK to 1 K, PLTS-2000, {\em Physica B} {\bf 300} (2001), 156--166.
+
+\bibitem{ric}R.C. Richardson, The Pomeranchuk effect, {\em Rev. Mod. Phys.} {\bf 69} (1997), 683--690.
+
+\bibitem{rog}M. Roger, High-temperature series expansions with cyclic exchanges on a triangular lattice: application to two-dimensional solid $^3$He, {\em Phys. Rev. B} {\bf 56} (1997), R2928--R2931.
+
+\bibitem{rhd}M. Roger, J.H. Hetherington and J.M. Delrieu, Magnetism in solid $^3$He, {\em Rev. Mod. Phys.} {\bf 55} (1983), 1--64.
+
+\bibitem{rsb}M. Roger, E. Suaudeau and M.E.R. Bernier, High-temperature series expansions to fourth order with a multiple-exchange Hamiltonian for both bcc and hcp phases of solid $^3$He, {\em Phys. Rev. B} {\bf 35} (1987), 2091--2094.
+
+\bibitem{rus}R.L. Rusby, M. Durieux, A.L. Reesink, R.P. Hudson, G. Schuster, M. K\"uhne, W.E. Fogle, R.J. Soulen and E.D. Adams, The provisional low temperature scale from 0.9 mK to 1 K, PLTS-2000, {\em J. Low Temp. Phys.} {\bf 126} (2002), 633--642.
+
+\bibitem{she}Z. Sun and J.H. Hetherington, Exact diagonalization of a 16-spin cluster of solid $^3$He, {\em J. Low Temp. Phys.} {\bf 89} (1992), 519--522.
+
+\bibitem{szk}S. Suzuki, T. Miura and K. Kubo, Magnetic phase transitions in bcc $^3$He, {\em J. Low Temp. Phys.} {\bf 166} (2012), 59--67.
+
+\bibitem{tan}T. Tanaka, M. Yatsuya, T. Mizusaki and Y. Sasaki, MRI study of nucleation and growth during the field induced first order phase transition between U2D2 and CNAF $^3$He near absolute zero, {\em J. Low Temp. Phys.} (2009).
+
+\bibitem{tma}E. Thoma, Die unzerlegbaren, positiv-definiten Klassenfunktionen der abz\"ahlbar unendlichen, symmetrischen Gruppe, {\em Math. Z.} {\bf 85} (1964), 40--61.
+
+\bibitem{tho}D.J. Thouless, Exchange in solid $^3$He and the Heisenberg Hamiltonian, {\em Proc. Phys. Soc.} {\bf 86} (1965), 893--904.
+
+\bibitem{tpr}B. T\'oth, Phase transition in an interacting Bose system. An application of the theory of Ventsel' and Freidlin, {\em J. Stat. Phys.} {\bf 61} (1990), 749--764.
+
+\bibitem{tot}B. T\'oth, Improved lower bound on the thermodynamic pressure of the spin $1/2$ Heisenberg ferromagnet, {\em Lett. Math. Phys.} {\bf 28} (1993), 75--84.
+
+\bibitem{vke}A.M. Vershik and S.V. Kerov, Asymptotic theory of characters of the symmetric group, {\em Funct. Anal. Appl.} {\bf 15} (1981), 246--255.
+
+\end{thebibliography}
+
+\end{document}
