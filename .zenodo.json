@@ -1,0 +1,27 @@
+{
+  "title": "The magnificent disorder inside solid helium-3",
+  "description": "<p>In solid helium-3 the atoms trade places from time to time, in small cycles of 2, 3, 4 or more atoms, and this decides the magnetism of the crystal. We write the partition function as an average over random permutations, where each cycle of the resulting permutation counts as &minus;2. By counting cycles on the true crystal, up to order 5, we compute the entropy at high temperature, and we compare it with the one hidden in the official temperature scale, which is based on the melting pressure of helium-3. We prove then that there is no order at high temperature, for exchanges of arbitrary length. At low temperature, we have a problem of coloring the crystal. We solve it exactly, over all the colorings and for arbitrary frequencies of the exchanges of 2, 3, 4 atoms, by cutting the crystal into octahedra. We find that 4 orders suffice, with the one of helium-3 being the observed one, up-up-down-down. This order is still the best one when each spin can point in its own arbitrary direction, and here the proof uses sums of squares. We give as well bounds for the true quantum energy, we discuss the magnetic field, where the spins tilt, and we solve a model where all the atoms can trade places.</p><p>This record contains the paper and the programs, in Python and C.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Claude 5.6"
+    }
+  ],
+  "keywords": [
+    "solid helium-3",
+    "nuclear magnetism",
+    "ring exchange",
+    "random permutations",
+    "PLTS-2000",
+    "high temperature series",
+    "magnetic order",
+    "sums of squares",
+    "ground state energy"
+  ]
+}
